@@ -1,8 +1,12 @@
 package org.letcode.pages;
 
+import java.time.Duration;
+
 import org.letcode.seleniumBase.LetCodeBase;
 import org.openqa.selenium.By;
 import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class LoginPage extends LetCodeBase{
 
@@ -37,10 +41,12 @@ public class LoginPage extends LetCodeBase{
 	 */
 	public LoginPage enterUserName(String username){
 		driver.findElement(By.name("email")).sendKeys(username);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(300));
 		return this;
 	}
 	public LoginPage enterUserPassword(String password){
 		driver.findElement(By.name("password")).sendKeys(password);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(300));
 		return this;
 	}
 
@@ -51,7 +57,11 @@ public class LoginPage extends LetCodeBase{
 	 */
 	
 	public DashBoardPage clickLogin() {
-		driver.findElement(By.xpath("//*[@type='submit'][1]")).click();
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("bodyload")));
+
+
+		driver.findElement(By.xpath("//button[@id='submitBTN']")).click();
 		return new DashBoardPage();
 	}
 	public ForgotPassWordPage  clickForgotPassword(){

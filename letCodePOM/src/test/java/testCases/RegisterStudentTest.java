@@ -5,11 +5,15 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+//import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.annotations.Test;
 
 import utilities.Constants;
 import utilities.ExcelUtils;
+
+import java.io.File;
 import java.io.IOException;
 //import org.apache.log4j.Logger;
 //import org.apache.log4j.xml.DOMConfigurator;
@@ -37,11 +41,17 @@ public class RegisterStudentTest {
 		//set the Chrome Driver path
 		//System.setProperty("webdriver.chrome.driver","E:\\Selenium Automation\\Dependency Jar Files\\Selenium Driver Packages\\Chrome\\chromedriver.exe");
 		//Creating an object of ChromeDriver
-		WebDriver driver = new FirefoxDriver();
+		ChromeOptions ext = new ChromeOptions();
+		ext.addExtensions(new File("./Extension/AdblockPlus.crx"));
+
+		WebDriver driver = new ChromeDriver(ext);
+
 		driver.manage().window().maximize();
 
 		//launching the specified URL
 		driver.get("https://demoqa.com/automation-practice-form");
+		
+		driver.navigate().refresh();
 
 		//Log.info("Launch URL");
 

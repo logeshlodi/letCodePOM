@@ -7,7 +7,7 @@
 
     <link type="text/css" href="testng-reports1.css" rel="stylesheet" id="ultra" />
     <link type="text/css" href="testng-reports.css" rel="stylesheet" id="retro" disabled="false"/>
-    <script type="text/javascript" src="jquery.min.js"></script>
+    <script type="text/javascript" src="jquery-3.6.0.min.js"></script>
     <script type="text/javascript" src="testng-reports.js"></script>
     <script type="text/javascript" src="https://www.google.com/jsapi"></script>
     <script type='text/javascript'>
@@ -21,8 +21,7 @@
      -->
   </head>
 
-  <body>
-    <div class="top-banner-root">
+  <body>    <div class="top-banner-root">
       <span class="top-banner-title-font">Test results</span>
       <button id="button" class="button">Switch Retro Theme</button> <!-- button -->
       <br/>
@@ -51,7 +50,7 @@
               <ul>
                 <li>
                   <a href="#" panel-name="test-xml-Suite" class="navigator-link ">
-                    <span>C:\Users\HP\git\letCodePOM\letCodePOM\testng_Test.xml</span>
+                    <span>D:\Java Workplace\letCodePOM\letCodePOM\testng_Main.xml</span>
                   </a> <!-- navigator-link  -->
                 </li>
                 <li>
@@ -93,7 +92,7 @@
               <div class="suite-section-content">
                 <ul>
                   <li>
-                    <span class="method-stats">1 method,   1 passed</span>
+                    <span class="method-stats">4 methods,   4 passed</span>
                   </li>
                   <li>
                     <span class="method-list-title passed">Passed methods</span>
@@ -104,7 +103,22 @@
                     <div class="method-list-content passed suite-Suite">
                       <span>
                         <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Suite" title="testCases.RegisterStudentTest" class="method navigator-link" hash-for-method="dataDiven">dataDiven</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Suite" title="org.letcode.test.TC001Login" class="method navigator-link" hash-for-method="loginTest([koushik, Pass123$])">loginTest([koushik, Pass123$])</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="org.letcode.test.TC001Login" class="method navigator-link" hash-for-method="loginTest([admin, mnGyvKLX2X6x])">loginTest([admin, mnGyvKLX2X6x])</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="org.letcode.test.TC002Login" class="method navigator-link" hash-for-method="loginTest2([admin, mnGyvKLX2X6x])">loginTest2([admin, mnGyvKLX2X6x])</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="org.letcode.test.TC002Login" class="method navigator-link" hash-for-method="loginTest2([koushik, Pass123$])">loginTest2([koushik, Pass123$])</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                     </div> <!-- method-list-content passed suite-Suite -->
@@ -122,14 +136,47 @@
           <div class="suite-Suite-class-passed">
             <div class="main-panel-header rounded-window-top">
               <img src="passed.png"/>
-              <span class="class-name">testCases.RegisterStudentTest</span>
+              <span class="class-name">org.letcode.test.TC002Login</span>
             </div> <!-- main-panel-header rounded-window-top -->
             <div class="main-panel-content rounded-window-bottom">
               <div class="method">
                 <div class="method-content">
-                  <a name="dataDiven">
-                  </a> <!-- dataDiven -->
-                  <span class="method-name">dataDiven</span>
+                  <a name="loginTest2([admin, mnGyvKLX2X6x])">
+                  </a> <!-- loginTest2([admin, mnGyvKLX2X6x]) -->
+                  <span class="method-name">loginTest2</span>
+                  <span class="parameters">([admin, mnGyvKLX2X6x])</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="loginTest2([koushik, Pass123$])">
+                  </a> <!-- loginTest2([koushik, Pass123$]) -->
+                  <span class="method-name">loginTest2</span>
+                  <span class="parameters">([koushik, Pass123$])</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-Suite-class-passed -->
+          <div class="suite-Suite-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">org.letcode.test.TC001Login</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="loginTest([koushik, Pass123$])">
+                  </a> <!-- loginTest([koushik, Pass123$]) -->
+                  <span class="method-name">loginTest</span>
+                  <span class="parameters">([koushik, Pass123$])</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="loginTest([admin, mnGyvKLX2X6x])">
+                  </a> <!-- loginTest([admin, mnGyvKLX2X6x]) -->
+                  <span class="method-name">loginTest</span>
+                  <span class="parameters">([admin, mnGyvKLX2X6x])</span>
                 </div> <!-- method-content -->
               </div> <!-- method -->
             </div> <!-- main-panel-content rounded-window-bottom -->
@@ -137,16 +184,17 @@
         </div> <!-- panel Suite -->
         <div panel-name="test-xml-Suite" class="panel">
           <div class="main-panel-header rounded-window-top">
-            <span class="header-content">C:\Users\HP\git\letCodePOM\letCodePOM\testng_Test.xml</span>
+            <span class="header-content">D:\Java Workplace\letCodePOM\letCodePOM\testng_Main.xml</span>
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <pre>
 &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;!DOCTYPE suite SYSTEM &quot;https://testng.org/testng-1.0.dtd&quot;&gt;
 &lt;suite name=&quot;Suite&quot; guice-stage=&quot;DEVELOPMENT&quot;&gt;
-  &lt;test thread-count=&quot;5&quot; name=&quot;Test&quot;&gt;
+  &lt;test thread-count=&quot;5&quot; parallel=&quot;classes&quot; name=&quot;Test&quot;&gt;
     &lt;classes&gt;
-      &lt;class name=&quot;testCases.RegisterStudentTest&quot;/&gt;
+      &lt;class name=&quot;org.letcode.test.TC002Login&quot;/&gt;
+      &lt;class name=&quot;org.letcode.test.TC001Login&quot;/&gt;
     &lt;/classes&gt;
   &lt;/test&gt; &lt;!-- Test --&gt;
 &lt;/suite&gt; &lt;!-- Suite --&gt;
@@ -160,7 +208,7 @@
           <div class="main-panel-content rounded-window-bottom">
             <ul>
               <li>
-                <span class="test-name">Test (1 class)</span>
+                <span class="test-name">Test (2 classes)</span>
               </li>
             </ul>
           </div> <!-- main-panel-content rounded-window-bottom -->
@@ -186,16 +234,28 @@ data.addColumn('number', 'Number');
 data.addColumn('string', 'Method');
 data.addColumn('string', 'Class');
 data.addColumn('number', 'Time (ms)');
-data.addRows(1);
+data.addRows(4);
 data.setCell(0, 0, 0)
-data.setCell(0, 1, 'dataDiven')
-data.setCell(0, 2, 'testCases.RegisterStudentTest')
-data.setCell(0, 3, 66668);
+data.setCell(0, 1, 'loginTest')
+data.setCell(0, 2, 'org.letcode.test.TC001Login')
+data.setCell(0, 3, 1079);
+data.setCell(1, 0, 1)
+data.setCell(1, 1, 'loginTest2')
+data.setCell(1, 2, 'org.letcode.test.TC002Login')
+data.setCell(1, 3, 1022);
+data.setCell(2, 0, 2)
+data.setCell(2, 1, 'loginTest2')
+data.setCell(2, 2, 'org.letcode.test.TC002Login')
+data.setCell(2, 3, 1014);
+data.setCell(3, 0, 3)
+data.setCell(3, 1, 'loginTest')
+data.setCell(3, 2, 'org.letcode.test.TC001Login')
+data.setCell(3, 3, 998);
 window.suiteTableData['Suite']= { tableData: data, tableDiv: 'times-div-Suite'}
 return data;
 }
               </script>
-              <span class="suite-total-time">Total running time: 1 minutes</span>
+              <span class="suite-total-time">Total running time: 4 seconds</span>
               <div id="times-div-Suite">
               </div> <!-- times-div-Suite -->
             </div> <!-- times-div -->
@@ -221,11 +281,90 @@ return data;
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <div class="chronological-class">
-              <div class="chronological-class-name">testCases.RegisterStudentTest</div> <!-- chronological-class-name -->
-              <div class="test-method">
-                <span class="method-name">dataDiven</span>
+              <div class="chronological-class-name">org.letcode.test.TC001Login</div> <!-- chronological-class-name -->
+              <div class="configuration-test before">
+                <span class="method-name">setData</span>
                 <span class="method-start">0 ms</span>
+              </div> <!-- configuration-test before -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">org.letcode.test.TC002Login</div> <!-- chronological-class-name -->
+              <div class="configuration-test before">
+                <span class="method-name">setData</span>
+                <span class="method-start">11 ms</span>
+              </div> <!-- configuration-test before -->
+              <div class="configuration-method before">
+                <span class="method-name">startApp</span>
+                <span class="method-start">488 ms</span>
+              </div> <!-- configuration-method before -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">org.letcode.test.TC001Login</div> <!-- chronological-class-name -->
+              <div class="configuration-method before">
+                <span class="method-name">startApp</span>
+                <span class="method-start">488 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">loginTest([admin, mnGyvKLX2X6x])</span>
+                <span class="method-start">7744 ms</span>
               </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">closeApp</span>
+                <span class="method-start">8826 ms</span>
+              </div> <!-- configuration-method after -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">org.letcode.test.TC002Login</div> <!-- chronological-class-name -->
+              <div class="test-method">
+                <span class="method-name">loginTest2([admin, mnGyvKLX2X6x])</span>
+                <span class="method-start">8965 ms</span>
+              </div> <!-- test-method -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">org.letcode.test.TC001Login</div> <!-- chronological-class-name -->
+              <div class="configuration-method before">
+                <span class="method-name">startApp</span>
+                <span class="method-start">9778 ms</span>
+              </div> <!-- configuration-method before -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">org.letcode.test.TC002Login</div> <!-- chronological-class-name -->
+              <div class="configuration-method after">
+                <span class="method-name">closeApp</span>
+                <span class="method-start">9980 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">startApp</span>
+                <span class="method-start">10779 ms</span>
+              </div> <!-- configuration-method before -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">org.letcode.test.TC001Login</div> <!-- chronological-class-name -->
+              <div class="test-method">
+                <span class="method-name">loginTest([koushik, Pass123$])</span>
+                <span class="method-start">16576 ms</span>
+              </div> <!-- test-method -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">org.letcode.test.TC002Login</div> <!-- chronological-class-name -->
+              <div class="test-method">
+                <span class="method-name">loginTest2([koushik, Pass123$])</span>
+                <span class="method-start">17409 ms</span>
+              </div> <!-- test-method -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">org.letcode.test.TC001Login</div> <!-- chronological-class-name -->
+              <div class="configuration-method after">
+                <span class="method-name">closeApp</span>
+                <span class="method-start">17576 ms</span>
+              </div> <!-- configuration-method after -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">org.letcode.test.TC002Login</div> <!-- chronological-class-name -->
+              <div class="configuration-method after">
+                <span class="method-name">closeApp</span>
+                <span class="method-start">18433 ms</span>
+              </div> <!-- configuration-method after -->
           </div> <!-- main-panel-content rounded-window-bottom -->
         </div> <!-- panel -->
       </div> <!-- main-panel-root -->

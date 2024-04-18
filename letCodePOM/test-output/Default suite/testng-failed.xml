@@ -3,11 +3,14 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="testCases.RegisterStudentTest">
+      <class name="org.letcode.test.TC001Login">
         <methods>
-          <include name="dataDiven"/>
+          <include name="closeApp"/>
+          <include name="setData"/>
+          <include name="loginTest" invocation-numbers="0 1"/>
+          <include name="startApp"/>
         </methods>
-      </class> <!-- testCases.RegisterStudentTest -->
+      </class> <!-- org.letcode.test.TC001Login -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
