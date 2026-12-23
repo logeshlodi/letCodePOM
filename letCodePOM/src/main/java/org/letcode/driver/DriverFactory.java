@@ -81,6 +81,7 @@ public final class DriverFactory {
                     chrome.addArguments("--headless=new");
                 }
                 chrome.setExperimentalOption("prefs", chromiumPrefs(downloadDir));
+                blockAdverts(chrome);
                 yield chrome;
             }
             case EDGE -> {
@@ -90,6 +91,7 @@ public final class DriverFactory {
                     edge.addArguments("--headless=new");
                 }
                 edge.setExperimentalOption("prefs", chromiumPrefs(downloadDir));
+                blockAdverts(edge);
                 yield edge;
             }
             case FIREFOX -> {
@@ -110,6 +112,27 @@ public final class DriverFactory {
                 yield firefox;
             }
         };
+    }
+
+    /**
+     * Keeps advert networks out of Chrome and Edge when {@code block.ads=true} (the default).
+     *
+     * <p>Public demo sites such as letcode.in show Google adverts, which load at random sizes and
+     * positions and can sit on top of the element a test clicks (ElementClickInterceptedException).
+     * Teams block third-party noise the same way for their own sites: it is not what is under test,
+     * and it makes runs faster and repeatable. The rule sends those hosts to an address that refuses
+     * connections, so the adverts never load.
+     */
+    private static void blockAdverts(org.openqa.selenium.chromium.ChromiumOptions<?> options) {
+        if (Boolean.parseBoolean(Config.get("block.ads", "true"))) {
+            String rules = String.join(", ",
+                    "MAP *.doubleclick.net 127.0.0.1",
+                    "MAP *.googlesyndication.com 127.0.0.1",
+                    "MAP *.googleadservices.com 127.0.0.1",
+                    "MAP *.adtrafficquality.google 127.0.0.1",
+                    "MAP *.googletagservices.com 127.0.0.1");
+            options.addArguments("--host-resolver-rules=" + rules);
+        }
     }
 
     /**
