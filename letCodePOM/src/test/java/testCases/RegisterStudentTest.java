@@ -24,7 +24,8 @@ import utils.ExcelUtils;
  *   <li>Results go to target/test-results/StudentData-results.xlsx, so the committed workbook
  *       no longer changes on every run.</li>
  *   <li>Every row gets a fresh form and is asserted, instead of reusing elements found once
- *       before the loop (which go stale when the page re-renders).</li>
+ *       before the loop (which go stale when the page re-renders). Opening the form again for each row
+ *       also replaces closing the confirmation dialog, which demoqa does not always let a script close.</li>
  * </ul>
  */
 public class RegisterStudentTest extends LetCodeBase {
@@ -43,9 +44,7 @@ public class RegisterStudentTest extends LetCodeBase {
                 StudentRegistrationPage form = new StudentRegistrationPage(driver()).open().fill(student).submit();
                 boolean passed = SUCCESS.equals(form.getConfirmationTitle());
                 excel.setCellValue(row, 6, passed ? "PASS" : "FAIL");
-                if (passed) {
-                    form.closeConfirmation();
-                } else {
+                if (!passed) {
                     failures++;
                 }
             }

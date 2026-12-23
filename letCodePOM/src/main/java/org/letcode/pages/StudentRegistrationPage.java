@@ -3,7 +3,6 @@ package org.letcode.pages;
 import org.letcode.config.PracticePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 /**
  * Student registration form: demoqa.com/automation-practice-form, or practice-site/student-form.html.
@@ -21,7 +20,6 @@ public class StudentRegistrationPage extends BasePage {
     private final By address = By.id("currentAddress");
     private final By submit = By.id("submit");
     private final By confirmationTitle = By.id("example-modal-sizes-title-lg");
-    private final By closeConfirmation = By.id("closeLargeModal");
 
     public StudentRegistrationPage(WebDriver driver) {
         super(driver);
@@ -69,12 +67,6 @@ public class StudentRegistrationPage extends BasePage {
         } catch (org.openqa.selenium.TimeoutException e) {
             return "";
         }
-    }
-
-    public StudentRegistrationPage closeConfirmation() {
-        jsClick(closeConfirmation);
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(confirmationTitle));
-        return this;
     }
 
     /** One student's details, as read from a row of the test-data workbook. */

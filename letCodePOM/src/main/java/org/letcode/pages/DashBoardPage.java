@@ -2,6 +2,8 @@ package org.letcode.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 /**
  * The page after a successful login (the "Secure Area" on the-internet).
@@ -26,8 +28,15 @@ public class DashBoardPage extends BasePage {
         return text(flash).replace("×", "").trim();
     }
 
+    /**
+     * Logs out and waits until the browser has really left this page. Both pages have a #flash
+     * banner, so reading it straight after the click could read this page's old message.
+     * Waiting for the clicked link to go stale (removed from the page) proves the page changed.
+     */
     public LoginPage logout() {
-        click(logoutButton);
+        WebElement link = visible(logoutButton);
+        link.click();
+        wait.until(ExpectedConditions.stalenessOf(link));
         return new LoginPage(driver);
     }
 }
