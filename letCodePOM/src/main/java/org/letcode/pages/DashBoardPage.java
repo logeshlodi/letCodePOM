@@ -2,6 +2,7 @@ package org.letcode.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 
 /**
  * The page after a successful login (the "Secure Area" on the-internet).
@@ -36,8 +37,11 @@ public class DashBoardPage extends BasePage {
      */
     public LoginPage logout() {
         String secureUrl = driver.getCurrentUrl();
-        click(logoutButton);
-        wait.until(d -> !secureUrl.equals(d.getCurrentUrl()));
+        WebElement link = visible(logoutButton);
+        String clicked = link.getDomProperty("outerHTML");
+        link.click();
+        wait.withMessage(() -> "Still on " + driver.getCurrentUrl() + " after clicking " + clicked)
+                .until(d -> !secureUrl.equals(d.getCurrentUrl()));
         return new LoginPage(driver).waitUntilLoaded();
     }
 }
