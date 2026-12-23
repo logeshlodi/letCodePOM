@@ -30,10 +30,8 @@ public class DashBoardPage extends BasePage {
     /**
      * Logs out and waits until the browser has really left this page. Both pages have a #flash
      * banner, so reading it straight after the click could read this page's old message.
-     *
-     * <p>It waits for the address to change rather than for the old link to go stale: sites that
-     * update the page in place (Turbo, React, morphing) can keep the same element alive, so
-     * staleness never comes. The address always changes.
+     * Waiting for the address to change proves the browser has moved on, and the failure message
+     * names the clicked element if it never does.
      */
     public LoginPage logout() {
         String secureUrl = driver.getCurrentUrl();
