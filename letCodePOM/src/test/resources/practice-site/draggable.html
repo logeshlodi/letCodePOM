@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- Local practice copy of https://letcode.in/draggable (letcode.in source: MIT, Koushik Chatterjee): a box moved with the mouse inside a boundary. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Draggable | LetCode practice copy</title><link rel="stylesheet" href="practice.css">
+<style>
+  #boundary { position: relative; width: 600px; height: 400px; border: 4px dotted #999; }
+  #sample-box { position: absolute; width: 200px; height: 120px; background: #e0f2f1; cursor: move; user-select: none; }
+</style></head>
+<body>
+<label>Let's go for a ride, drag me around</label>
+<div id="boundary">
+  <div id="sample-box" style="left: 40px; top: 40px"><h3 id="header">I can only be dragged within the dotted container</h3></div>
+</div>
+<script>
+  var box = document.getElementById('sample-box'), boundary = document.getElementById('boundary');
+  var dragging = false, start, origin;
+  box.addEventListener('mousedown', function (e) {
+    if (e.button !== 0) return;
+    dragging = true; start = { x: e.clientX, y: e.clientY };
+    origin = { x: parseFloat(box.style.left), y: parseFloat(box.style.top) };
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var maxX = boundary.clientWidth - box.offsetWidth, maxY = boundary.clientHeight - box.offsetHeight;
+    box.style.left = Math.max(0, Math.min(origin.x + e.clientX - start.x, maxX)) + 'px';
+    box.style.top = Math.max(0, Math.min(origin.y + e.clientY - start.y, maxY)) + 'px';
+  });
+  window.addEventListener('mouseup', function () { dragging = false; });
+</script>
+</body>
+</html>

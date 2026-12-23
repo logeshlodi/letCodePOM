@@ -1,33 +1,45 @@
 package org.letcode.config;
 
-import java.net.URISyntaxException;
-import java.net.URL;
-import java.nio.file.Path;
-
 /**
  * Every page the tests open, with a local copy and (where one exists) a live website.
  *
- * <p>The local copies live in {@code src/test/resources/practice-site}. They mirror the
- * element ids of the real pages, so one page object works against both, and the default build
- * needs no internet. Demo websites change, go down or add bot checks, and a learning repo
- * should still run years later. {@code -Denv=live} (or {@code -Plive}) switches to the real sites.
+ * <p>The local copies live in {@code src/test/resources/practice-site} and are served by
+ * {@link LocalPracticeServer}. They mirror the element ids and behaviour of the real pages, so
+ * one page object works against both, and the default build needs no internet. Demo websites
+ * change, go down or add bot checks, and a learning repo should still run years later.
+ * {@code -Denv=live} (or {@code -Plive}) switches to the real sites.
+ *
+ * <p>The letcode.in pages were copied from the site's own source, which Koushik Chatterjee
+ * publishes under the MIT licence (github.com/ortoniKC/letcode-2025).
  */
 public enum PracticePage {
 
-    LOGIN("login.html", "live.login.url"),
-    EDIT("edit.html", "live.edit.url"),
-    STUDENT_FORM("student-form.html", "live.studentForm.url"),
+    LOGIN("login.html", Live.config("live.login.url")),
+    EDIT("edit.html", Live.config("live.edit.url")),
+    STUDENT_FORM("student-form.html", Live.config("live.studentForm.url")),
     /** Local only: a page made to show getDomAttribute, getDomProperty and getCssValue. */
-    CSS_PROPERTIES("css-properties.html", null);
+    CSS_PROPERTIES("css-properties.html", Live.NONE),
 
-    private static final String FOLDER = "practice-site/";
+    // letcode.in practice workspace, in learning order
+    BUTTONS("button.html", Live.letcode("button")),
+    DROPDOWNS("dropdowns.html", Live.letcode("dropdowns")),
+    RADIO("radio.html", Live.letcode("radio")),
+    ALERTS("alert.html", Live.letcode("alert")),
+    WAITS("waits.html", Live.letcode("waits")),
+    FRAMES("frame.html", Live.letcode("frame")),
+    WINDOWS("window.html", Live.letcode("window")),
+    TABLES("table.html", Live.letcode("table")),
+    DRAGGABLE("draggable.html", Live.letcode("draggable")),
+    DROPPABLE("droppable.html", Live.letcode("droppable")),
+    FILES("file.html", Live.letcode("file")),
+    SHADOW_DOM("shadow.html", Live.letcode("shadow"));
 
     private final String localFile;
-    private final String liveUrlKey;
+    private final Live live;
 
-    PracticePage(String localFile, String liveUrlKey) {
+    PracticePage(String localFile, Live live) {
         this.localFile = localFile;
-        this.liveUrlKey = liveUrlKey;
+        this.live = live;
     }
 
     /** The address to open for the current environment. */
@@ -36,23 +48,30 @@ public enum PracticePage {
     }
 
     /** The address for the given environment. A page with no live site always opens locally. */
-    public String url(boolean live) {
-        return live && liveUrlKey != null ? Config.get(liveUrlKey) : localUrl();
+    public String url(boolean useLive) {
+        return useLive && live != Live.NONE ? live.url() : localUrl();
     }
 
-    /**
-     * A file:/// address for the local copy. Going through {@link Path} gives the form browsers
-     * expect on every OS, for example file:///D:/repo/... on Windows.
-     */
+    /** The address of the local copy, on the built-in practice server. */
     public String localUrl() {
-        URL resource = PracticePage.class.getClassLoader().getResource(FOLDER + localFile);
-        if (resource == null) {
-            throw new IllegalStateException("Local practice page not found on the classpath: " + FOLDER + localFile);
+        return LocalPracticeServer.baseUrl() + localFile;
+    }
+
+    /** Where the live copy of a page is: a full address in the settings, or a path on letcode.in. */
+    private record Live(String configKey, String letcodePath) {
+
+        static final Live NONE = new Live(null, null);
+
+        static Live config(String key) {
+            return new Live(key, null);
         }
-        try {
-            return Path.of(resource.toURI()).toUri().toString();
-        } catch (URISyntaxException e) {
-            throw new IllegalStateException("Bad practice page location: " + resource, e);
+
+        static Live letcode(String path) {
+            return new Live(null, path);
+        }
+
+        String url() {
+            return configKey != null ? Config.get(configKey) : Config.get("live.letcode.url") + "/" + letcodePath;
         }
     }
 }

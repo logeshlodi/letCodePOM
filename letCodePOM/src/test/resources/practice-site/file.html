@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- Local practice copy of https://letcode.in/file (letcode.in source: MIT, Koushik Chatterjee). Upload shows the file name; three download links. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>File Upload | LetCode practice copy</title><link rel="stylesheet" href="practice.css"></head>
+<body>
+<h2>Upload</h2>
+<label for="resume">No file is uploaded, it's a dummy site for learning.</label>
+<input id="resume" type="file" name="resume">
+<p id="selected" hidden></p>
+<h2>Download</h2>
+<a id="xls" href="assets/files/sample.xlsx" download="sample.xlsx">Download Excel</a>
+<a id="pdf" href="assets/files/sample.pdf" download="sample.pdf">Download Pdf</a>
+<a id="txt" href="assets/files/sample.txt" download="sample.txt">Download Text</a>
+<script>
+  document.getElementById('resume').onchange = function (e) {
+    var file = e.target.files[0];
+    if (file) { var p = document.getElementById('selected'); p.textContent = 'Selected File: ' + file.name; p.hidden = false; }
+  };
+</script>
+</body>
+</html>
