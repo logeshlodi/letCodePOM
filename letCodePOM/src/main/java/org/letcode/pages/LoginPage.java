@@ -36,6 +36,12 @@ public class LoginPage extends BasePage {
         return this;
     }
 
+    /** Waits until the login form is on screen, for a page reached by navigation rather than open(). */
+    public LoginPage waitUntilLoaded() {
+        visible(username);
+        return this;
+    }
+
     public boolean isUsernameFieldDisplayed() {
         return isDisplayed(username);
     }

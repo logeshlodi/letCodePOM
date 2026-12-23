@@ -2,8 +2,6 @@ package org.letcode.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 /**
  * The page after a successful login (the "Secure Area" on the-internet).
@@ -31,12 +29,15 @@ public class DashBoardPage extends BasePage {
     /**
      * Logs out and waits until the browser has really left this page. Both pages have a #flash
      * banner, so reading it straight after the click could read this page's old message.
-     * Waiting for the clicked link to go stale (removed from the page) proves the page changed.
+     *
+     * <p>It waits for the address to change rather than for the old link to go stale: sites that
+     * update the page in place (Turbo, React, morphing) can keep the same element alive, so
+     * staleness never comes. The address always changes.
      */
     public LoginPage logout() {
-        WebElement link = visible(logoutButton);
-        link.click();
-        wait.until(ExpectedConditions.stalenessOf(link));
-        return new LoginPage(driver);
+        String secureUrl = driver.getCurrentUrl();
+        click(logoutButton);
+        wait.until(d -> !secureUrl.equals(d.getCurrentUrl()));
+        return new LoginPage(driver).waitUntilLoaded();
     }
 }
