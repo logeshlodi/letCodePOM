@@ -37,7 +37,7 @@ public class DashBoardPage extends BasePage {
         String secureUrl = driver.getCurrentUrl();
         WebElement link = visible(logoutButton);
         String clicked = link.getDomProperty("outerHTML");
-        link.click();
+        click(link);
         wait.withMessage(() -> "Still on " + driver.getCurrentUrl() + " after clicking " + clicked)
                 .until(d -> !secureUrl.equals(d.getCurrentUrl()));
         return new LoginPage(driver).waitUntilLoaded();

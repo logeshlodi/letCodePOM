@@ -36,8 +36,20 @@ public abstract class BasePage {
         field.sendKeys(text);
     }
 
+    /**
+     * Waits until the element is clickable, scrolls it to the middle of the window, then clicks.
+     * Scrolling to the middle keeps it clear of sticky headers and of advert bars pinned to the top
+     * or bottom of the window, which would otherwise receive the click
+     * (ElementClickInterceptedException).
+     */
     protected final void click(By locator) {
-        wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
+        click(wait.until(ExpectedConditions.elementToBeClickable(locator)));
+    }
+
+    /** Same as {@link #click(By)} for an element already found, for example a cell inside a row. */
+    protected final void click(WebElement element) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", element);
+        wait.until(ExpectedConditions.elementToBeClickable(element)).click();
     }
 
     protected final String text(By locator) {

@@ -47,7 +47,7 @@ public class TablePage extends BasePage {
             List<WebElement> cells = row.findElements(By.tagName("td"));
             if (cells.get(1).getText().trim().equals(lastName)) {
                 WebElement checkbox = cells.get(3).findElement(By.cssSelector("input[type='checkbox']"));
-                checkbox.click();
+                click(checkbox);
                 return checkbox.isSelected();
             }
         }
@@ -56,7 +56,7 @@ public class TablePage extends BasePage {
 
     /** Clicks a column header of the sortable table, for example "Calories". */
     public TablePage sortBy(String header) {
-        visible(sortable).findElement(By.xpath(".//th[starts-with(normalize-space(),'" + header + "')]")).click();
+        click(visible(sortable).findElement(By.xpath(".//th[starts-with(normalize-space(),'" + header + "')]")));
         return this;
     }
 

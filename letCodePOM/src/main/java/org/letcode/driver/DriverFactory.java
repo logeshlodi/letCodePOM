@@ -2,6 +2,7 @@ package org.letcode.driver;
 
 import java.net.URL;
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
@@ -79,9 +80,7 @@ public final class DriverFactory {
                 if (headless) {
                     chrome.addArguments("--headless=new");
                 }
-                if (downloadDir != null) {
-                    chrome.setExperimentalOption("prefs", chromiumDownloadPrefs(downloadDir));
-                }
+                chrome.setExperimentalOption("prefs", chromiumPrefs(downloadDir));
                 yield chrome;
             }
             case EDGE -> {
@@ -90,9 +89,7 @@ public final class DriverFactory {
                 if (headless) {
                     edge.addArguments("--headless=new");
                 }
-                if (downloadDir != null) {
-                    edge.setExperimentalOption("prefs", chromiumDownloadPrefs(downloadDir));
-                }
+                edge.setExperimentalOption("prefs", chromiumPrefs(downloadDir));
                 yield edge;
             }
             case FIREFOX -> {
@@ -115,12 +112,28 @@ public final class DriverFactory {
         };
     }
 
-    /** Chrome and Edge: save downloads into the folder without a "Save as" dialog. */
-    private static Map<String, Object> chromiumDownloadPrefs(Path downloadDir) {
-        return Map.of(
-                "download.default_directory", downloadDir.toAbsolutePath().toString(),
-                "download.prompt_for_download", false,
-                "plugins.always_open_pdf_externally", true,
-                "safebrowsing.enabled", true);
+    /**
+     * Chrome and Edge settings for test runs.
+     *
+     * <ul>
+     *   <li>Password manager off: after a login form is submitted, Chrome can open "Save password?"
+     *       or "this password was found in a data breach" dialogs. They are not part of the page, so
+     *       Selenium cannot see them, but they swallow the next clicks. Public demo passwords such as
+     *       the-internet's are in breach lists, so this happened on every run.</li>
+     *   <li>Downloads go straight into {@code downloadDir}, without a "Save as" dialog.</li>
+     * </ul>
+     */
+    private static Map<String, Object> chromiumPrefs(Path downloadDir) {
+        Map<String, Object> prefs = new HashMap<>();
+        prefs.put("credentials_enable_service", false);
+        prefs.put("profile.password_manager_enabled", false);
+        prefs.put("profile.password_manager_leak_detection", false);
+        if (downloadDir != null) {
+            prefs.put("download.default_directory", downloadDir.toAbsolutePath().toString());
+            prefs.put("download.prompt_for_download", false);
+            prefs.put("download.directory_upgrade", true);
+            prefs.put("plugins.always_open_pdf_externally", true);
+        }
+        return prefs;
     }
 }

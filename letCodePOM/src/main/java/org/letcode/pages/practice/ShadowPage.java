@@ -66,7 +66,7 @@ public class ShadowPage extends BasePage {
      */
     public String tabIntoClosedRootAndType(String text) {
         SearchContext root = driver.findElement(openHost).getShadowRoot();
-        root.findElement(By.cssSelector("#fname")).click();
+        click(root.findElement(By.cssSelector("#fname")));
         new Actions(driver).sendKeys(Keys.TAB).sendKeys(text).perform();
         return (String) ((JavascriptExecutor) driver).executeScript("return document.activeElement.tagName.toLowerCase();");
     }

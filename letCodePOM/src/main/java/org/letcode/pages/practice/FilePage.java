@@ -53,9 +53,18 @@ public class FilePage extends BasePage {
         click(By.id(linkId));
         Path expected = folder.resolve(fileName);
         new WebDriverWait(driver, Duration.ofSeconds(30))
-                .withMessage(() -> "Download did not finish: " + expected)
+                .withMessage(() -> "Download did not finish: " + expected + ". Folder holds " + list(folder)
+                        + "; the browser is on " + driver.getCurrentUrl())
                 .until(d -> isComplete(expected));
         return expected;
+    }
+
+    private static String list(Path folder) {
+        try (var files = Files.list(folder)) {
+            return files.map(f -> f.getFileName().toString()).toList().toString();
+        } catch (IOException e) {
+            return "(unreadable: " + e.getMessage() + ")";
+        }
     }
 
     private static boolean isComplete(Path file) {
