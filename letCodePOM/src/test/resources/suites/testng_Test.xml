@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- The data-driven student registration test only:  ./mvnw test-compile exec:exec -Dsuite=testng_Test -->
+<suite name="Student registration">
+  <test name="Register students">
+    <classes>
+      <class name="testCases.RegisterStudentTest"/>
+    </classes>
+  </test>
+</suite>

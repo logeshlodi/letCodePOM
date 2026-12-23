@@ -1,172 +1,135 @@
 package org.letcode.seleniumBase;
 
-import java.time.Duration;
 import java.util.ArrayList;
-import java.util.Set;
+import java.util.List;
 
-import org.openqa.selenium.By;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.letcode.config.Config;
+import org.letcode.driver.DriverManager;
 import org.openqa.selenium.Keys;
-import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.WebDriverException;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.edge.EdgeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
-import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class SeleniumBase implements SeleniumAPI{
-	long timeOuts = 10; //30
-	long maxWaitTime =10;
+/**
+ * Wrapper-method style: a test class extends this and calls {@code setUp}, {@code type},
+ * {@code click} and so on. Compare it with the Page Object style in {@code org.letcode.pages},
+ * where each page gets its own class.
+ *
+ * <p>Changes from the original version, and why:
+ * <ul>
+ *   <li>Explicit waits only. The old code set a 10-second implicit wait and also used
+ *       WebDriverWait; Selenium's documentation warns that mixing the two gives unpredictable
+ *       wait times.</li>
+ *   <li>{@code element()} waits for the element and throws a clear error instead of printing
+ *       a message and returning {@code null}, which used to surface later as a
+ *       NullPointerException far from the real problem.</li>
+ *   <li>The driver comes from {@link DriverManager}, so tests can run in parallel safely.</li>
+ * </ul>
+ */
+public class SeleniumBase implements SeleniumAPI {
 
-	RemoteWebDriver driver = null;
-	WebDriverWait wait = null;
+    private static final Logger LOG = LogManager.getLogger(SeleniumBase.class);
 
-	public void setUp(String url) {
-		driver = new ChromeDriver();
-		driver.manage().window().maximize();
-		driver.manage().timeouts().
-		implicitlyWait(Duration.ofSeconds(timeOuts));
-		driver.get(url);
-		wait = new WebDriverWait(driver, Duration.ofSeconds(maxWaitTime));
-	}
+    protected WebDriver driver;
+    protected WebDriverWait wait;
 
-	public void setUp(Browser browserName, String url) {
-		switch (browserName) {
-		case CHROME:
-			driver = new ChromeDriver();
-			break;
-		case FIREFOX:
-			driver = new FirefoxDriver();
-			break;
-		case EDGE:
-			driver = new EdgeDriver();
-			break;
-		default:
-			System.err.println("Driver is not defined");
-			break;
-		}
-		driver.manage().window().maximize();
-		driver.manage().timeouts().
-		implicitlyWait(Duration.ofSeconds(timeOuts));
-		driver.get(url);
-		wait = new WebDriverWait(driver, Duration.ofSeconds(maxWaitTime));
-	}
+    @Override
+    public void setUp(String url) {
+        setUp(Config.browser(), url);
+    }
 
-	public void close() {
-		driver.close();
-	}
+    @Override
+    public void setUp(Browser browserName, String url) {
+        driver = DriverManager.start(browserName);
+        wait = new WebDriverWait(driver, Config.explicitWait());
+        LOG.info("Opening {}", url);
+        driver.get(url);
+    }
 
-	public void quit() {
-		driver.quit();
-	}
+    @Override
+    public void close() {
+        driver.close();
+    }
 
-	public WebElement element(Locators type, String value) {
-		try {
-			switch (type) {
-			case id:
-				return driver.findElement(By.id(value));
-			case name:
-				return driver.findElement(By.name(value));
-			case xpath:
-				return driver.findElement(By.xpath(value));
-			case link:
-				return driver.findElement(By.linkText(value));
-			case className:
-				return driver.findElement(By.className(value));
-			case css:
-				return driver.findElement(By.cssSelector(value));
-			default:
-				break;
-			}
-		}catch (NoSuchElementException e) {
-			System.err.println("Element not found => "+e.getMessage());
-			throw new NoSuchElementException("Element not found");
-		}catch(WebDriverException e) {
-			System.err.println(e.getMessage());
-			throw new WebDriverException("Some unknown webdriver error");
-		}catch(Exception e) {
-			System.err.println(e.getMessage());
-		}
-		return null;
-	}
+    @Override
+    public void quit() {
+        DriverManager.quit();
+    }
 
-	public void switchToWindow(int i) {
-		Set<String> windowHandles = driver.getWindowHandles();
-		ArrayList<String> list = new ArrayList<String>(windowHandles);
-		driver.switchTo().window(list.get(i));
-	}
-	// TODO: function to check if the dropdown is selected ?
+    @Override
+    public WebElement element(Locators type, String value) {
+        return wait.withMessage(() -> "Element not found by " + type + " = '" + value + "'")
+                .until(ExpectedConditions.presenceOfElementLocated(type.by(value)));
+    }
 
-	public void selectValue(WebElement ele, String value) {
-		WebElement element = isElementVisible(ele);
-		new Select(element).selectByValue(value);
-	}
+    @Override
+    public void switchToWindow(int i) {
+        List<String> handles = new ArrayList<>(driver.getWindowHandles());
+        driver.switchTo().window(handles.get(i));
+    }
 
-	public void selectText(WebElement ele, String text) {
-		WebElement element = isElementVisible(ele);
-		new Select(element).selectByVisibleText(text);
-	}
+    @Override
+    public void selectValue(WebElement ele, String value) {
+        new Select(visible(ele)).selectByValue(value);
+    }
 
-	public void selectIndex(WebElement ele, int position) {
-		WebElement element = isElementVisible(ele);
-		new Select(element).selectByIndex(position);
-	}
+    @Override
+    public void selectText(WebElement ele, String text) {
+        new Select(visible(ele)).selectByVisibleText(text);
+    }
 
-	public void click(WebElement ele) {
-		WebElement element = wait
-				.withMessage("Element is not clickable")
-				.until(ExpectedConditions
-						.elementToBeClickable(ele));
-		element.click();
-	}
+    @Override
+    public void selectIndex(WebElement ele, int position) {
+        new Select(visible(ele)).selectByIndex(position);
+    }
 
-	public void type(WebElement ele, String testData) {
-		try {
-			WebElement element = isElementVisible(ele);
-			element.clear();
-			element.sendKeys(testData);
-		} catch (NullPointerException e) {
-			System.out.println("Element might be null => " +e.getMessage());
-		}catch (Exception e) {
-			System.err.println(e.getMessage());
-		}
-	}
+    @Override
+    public void click(WebElement ele) {
+        wait.withMessage("Element is not clickable")
+                .until(ExpectedConditions.elementToBeClickable(ele))
+                .click();
+    }
 
-	private WebElement isElementVisible(WebElement ele) {
-		WebElement element = wait.
-				withMessage("Element is not visible")
-				.until(
-						ExpectedConditions
-						.visibilityOf(ele));
-		return element;
-	}
-	public void type(WebElement ele, String testData, Keys keys) {
-		WebElement element = isElementVisible(ele);
-		element.clear();
-		element.sendKeys(testData, keys);
-	}
+    @Override
+    public void type(WebElement ele, String testData) {
+        WebElement element = visible(ele);
+        element.clear();
+        element.sendKeys(testData);
+    }
 
-	public void appendText(WebElement ele, String testData) {
-		WebElement element = isElementVisible(ele);
-		element.sendKeys(testData);
+    @Override
+    public void type(WebElement ele, String testData, Keys keys) {
+        WebElement element = visible(ele);
+        element.clear();
+        element.sendKeys(testData, keys);
+    }
 
-	}
+    @Override
+    public void appendText(WebElement ele, String testData) {
+        visible(ele).sendKeys(testData);
+    }
 
-	public String getTitle() {
-		return driver.getTitle();
-	}
+    @Override
+    public String getTitle() {
+        return driver.getTitle();
+    }
 
-	public String getURL() {
-		return driver.getCurrentUrl();
-	}
+    @Override
+    public String getURL() {
+        return driver.getCurrentUrl();
+    }
 
-	public boolean isDisplayed(WebElement ele) {
-		return ele.isDisplayed();
-	}
+    @Override
+    public boolean isDisplayed(WebElement ele) {
+        return ele.isDisplayed();
+    }
 
-
-
+    private WebElement visible(WebElement ele) {
+        return wait.withMessage("Element is not visible")
+                .until(ExpectedConditions.visibilityOf(ele));
+    }
 }

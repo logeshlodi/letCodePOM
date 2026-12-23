@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: "/letCodePOM"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels: [dependencies]
+    # Libraries released together are bumped in one PR, so they never drift apart.
+    groups:
+      selenium:
+        patterns: ["org.seleniumhq.selenium:*"]
+      testing:
+        patterns: ["org.testng:*", "org.junit*", "org.assertj:*"]
+      apache-poi:
+        patterns: ["org.apache.poi:*"]
+      log4j:
+        patterns: ["org.apache.logging.log4j:*"]
+      maven-plugins:
+        patterns: ["org.apache.maven.plugins:*", "org.codehaus.mojo:*"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    labels: [dependencies, ci]
