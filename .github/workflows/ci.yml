@@ -54,6 +54,23 @@ jobs:
       - name: Build and run the tests
         run: ./mvnw --batch-mode --no-transfer-progress verify
 
+      # The Allure report is built with the Allure 3 command-line tool from npm. It is a reading
+      # aid, not a gate, so a problem here never turns a green test run red.
+      - name: Build the Allure HTML report
+        if: always() && matrix.os == 'ubuntu-latest'
+        continue-on-error: true
+        run: npx --yes allure@3.34.1 generate target/allure-results -o target/allure-report
+
+      - name: Publish the Allure report
+        if: always() && matrix.os == 'ubuntu-latest'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: allure-report
+          path: letCodePOM/target/allure-report/
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Publish test reports
         if: always()
         uses: actions/upload-artifact@v7

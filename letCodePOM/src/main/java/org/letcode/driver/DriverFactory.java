@@ -11,6 +11,7 @@ import org.apache.logging.log4j.Logger;
 import org.letcode.config.Config;
 import org.letcode.seleniumBase.Browser;
 import org.openqa.selenium.Capabilities;
+import org.openqa.selenium.MutableCapabilities;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -49,8 +50,14 @@ public final class DriverFactory {
      */
     public static WebDriver create(Browser browser, Path downloadDir) {
         boolean headless = Config.headless();
-        Capabilities options = options(browser, headless, downloadDir);
         Optional<URL> grid = Config.gridUrl();
+        // A folder on this machine means nothing to a browser on a Grid node, so on a Grid the
+        // node keeps downloads itself ("managed downloads") and the test fetches them afterwards.
+        Capabilities options = options(browser, headless, grid.isPresent() ? null : downloadDir);
+        if (grid.isPresent()) {
+            options = options.merge(new MutableCapabilities(
+                    Map.of("se:downloadsEnabled", true)));
+        }
 
         WebDriver driver;
         if (grid.isPresent()) {

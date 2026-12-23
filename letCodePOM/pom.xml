@@ -28,6 +28,7 @@
         <junit.version>6.1.3</junit.version>
         <testng-engine.version>1.1.0</testng-engine.version>
         <assertj.version>3.27.7</assertj.version>
+        <allure.version>3.2.0</allure.version>
 
         <!-- Plugins -->
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
@@ -41,6 +42,9 @@
 
         <!-- TestNG groups for the Maven build. Empty means every group. -Plive sets it to "live". -->
         <test.groups></test.groups>
+        <!-- Parallel runs: -Dparallel=methods|classes|none and -Dthreads=N on the command line. -->
+        <parallel>classes</parallel>
+        <threads>3</threads>
         <!-- Suite XML run by the TestNG launcher (see the exec plugin below):
              ./mvnw test-compile exec:exec -Dsuite=testng_Main -->
         <suite>regression</suite>
@@ -50,6 +54,14 @@
     <dependencyManagement>
         <dependencies>
             <!-- Keeps every JUnit Platform module on one version. -->
+            <!-- Keeps every Allure module on one version. -->
+            <dependency>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-bom</artifactId>
+                <version>${allure.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
             <dependency>
                 <groupId>org.junit</groupId>
                 <artifactId>junit-bom</artifactId>
@@ -102,6 +114,22 @@
             <groupId>org.assertj</groupId>
             <artifactId>assertj-core</artifactId>
             <version>${assertj.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!--
+            Allure reporting. The framework's listener attaches screenshots through the Allure API
+            (allure-java-commons). Results are collected by allure-jupiter, the JUnit Platform
+            listener, which reports each TestNG test once. allure-testng is left out on purpose:
+            with testng-engine it would report every test several times.
+        -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-java-commons</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
 
@@ -190,8 +218,8 @@
                     <groups>${test.groups}</groups>
                     <properties>
                         <configurationParameters>
-                            testng.parallel = classes
-                            testng.threadCount = 3
+                            testng.parallel = ${parallel}
+                            testng.threadCount = ${threads}
                         </configurationParameters>
                     </properties>
                 </configuration>
@@ -233,6 +261,8 @@
             <id>live</id>
             <properties>
                 <test.groups>live</test.groups>
+                <!-- One browser at a time: kinder to shared public demo sites. -->
+                <parallel>none</parallel>
                 <suite>live</suite>
                 <env>live</env>
             </properties>
@@ -243,13 +273,9 @@
                         <configuration>
                             <systemPropertyVariables>
                                 <env>live</env>
+                                <!-- Public demo sites are slow or down now and then; one retry, logged. -->
+                                <retry.count>1</retry.count>
                             </systemPropertyVariables>
-                            <!-- One browser at a time: kinder to shared public demo sites. -->
-                            <properties>
-                                <configurationParameters>
-                                    testng.parallel = none
-                                </configurationParameters>
-                            </properties>
                         </configuration>
                     </plugin>
                 </plugins>

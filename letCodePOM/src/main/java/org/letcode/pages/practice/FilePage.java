@@ -9,6 +9,7 @@ import java.time.Duration;
 import org.letcode.config.PracticePage;
 import org.letcode.pages.BasePage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.HasDownloads;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -52,10 +53,32 @@ public class FilePage extends BasePage {
     public Path download(String linkId, String fileName, Path folder) {
         click(By.id(linkId));
         Path expected = folder.resolve(fileName);
+        if (driver instanceof HasDownloads remote && remote.isDownloadsEnabled()) {
+            return downloadFromGrid(remote, fileName, folder, expected);
+        }
         new WebDriverWait(driver, Duration.ofSeconds(30))
                 .withMessage(() -> "Download did not finish: " + expected + ". Folder holds " + list(folder)
                         + "; the browser is on " + driver.getCurrentUrl())
                 .until(d -> isComplete(expected));
+        return expected;
+    }
+
+    /**
+     * On a Selenium Grid the file lands on the node, not on this machine. With managed downloads
+     * switched on (se:downloadsEnabled), the node lists the files it holds and sends one over on
+     * request, so the same test passes locally and on a Grid.
+     */
+    private Path downloadFromGrid(HasDownloads remote, String fileName, Path folder, Path expected) {
+        new WebDriverWait(driver, Duration.ofSeconds(30))
+                .withMessage(() -> "The Grid node holds no finished " + fileName + "; it has "
+                        + remote.getDownloadedFiles())
+                .until(d -> remote.getDownloadedFiles().stream()
+                        .anyMatch(f -> f.getName().equals(fileName) && f.getSize() > 0));
+        try {
+            remote.downloadFile(fileName, folder);
+        } catch (IOException e) {
+            throw new UncheckedIOException("Could not fetch " + fileName + " from the Grid node", e);
+        }
         return expected;
     }
 
