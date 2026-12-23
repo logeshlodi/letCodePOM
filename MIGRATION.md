@@ -8,7 +8,7 @@ What changed when the 2021–2024 project was modernized, and why. Paths are ins
 | --- | --- | --- |
 | Java 1.8 | Java 25 (current LTS) | Java 8 is long past free public updates; records, switch expressions and `var` make examples shorter |
 | No Maven wrapper | `mvnw` / `mvnw.cmd` (Maven 3.10.3) | Everyone builds with the same Maven version, no install needed |
-| Selenium 4.19.1 | 4.55.0 | Current release; old `getAttribute()` is deprecated |
+| Selenium 4.19.1 | 4.55.0 | Current release |
 | TestNG 7.9.0 | 7.13.0 | Current release |
 | TestNG `Assert` | AssertJ 3.27.7 | TestNG 7.13 deprecates `org.testng.Assert` and points to AssertJ |
 | Apache POI 5.4.0 | 6.0.1 | Current release, same as the other learning repos |

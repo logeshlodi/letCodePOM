@@ -1,6 +1,7 @@
 # letCodePOM
 
 [![CI](https://github.com/logeshlodi/letCodePOM/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/letCodePOM/actions/workflows/ci.yml)
+[![Selenium Grid](https://github.com/logeshlodi/letCodePOM/actions/workflows/grid.yml/badge.svg)](https://github.com/logeshlodi/letCodePOM/actions/workflows/grid.yml)
 [![Live demo sites](https://github.com/logeshlodi/letCodePOM/actions/workflows/live-sites.yml/badge.svg)](https://github.com/logeshlodi/letCodePOM/actions/workflows/live-sites.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
@@ -10,8 +11,44 @@ A learning and interview-preparation repository for **Selenium WebDriver with Ja
 Page Object Model**, started in 2021 on the [LetCode with Koushik](https://letcode.in) course and
 modernized in 2026.
 
-> The full guide (learning roadmap, every module, interview questions and the validation report)
-> arrives in later phases. This page covers setting up and running the project.
+## Documentation
+
+| Read this | For |
+| --- | --- |
+| [Learning roadmap](docs/LEARNING-ROADMAP.md) | The 17 modules in order, each with an exercise and a "done when" check |
+| [Interview preparation](docs/INTERVIEW-PREP.md) | Questions per module at three levels, scenarios, mistakes and trade-offs |
+| [Enterprise perspective](docs/ENTERPRISE-PERSPECTIVE.md) | How each topic shows up in a company framework |
+| [Execution and set-up](docs/EXECUTION-AND-SETUP.md) | Every command, how a run flows, IntelliJ and Eclipse, troubleshooting |
+| [Modernization report](docs/MODERNIZATION-REPORT.md) | Scores, validation results, file-by-file review, dependency and risk reports |
+| [Migration notes](MIGRATION.md) | Every moved, renamed or removed file, and why |
+| [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) | Project housekeeping |
+
+## Project structure
+
+```
+letCodePOM/
+├── docker/docker-compose-grid.yml        Selenium Grid 4: hub, Chrome and Firefox nodes
+├── src/main/java/org/letcode/
+│   ├── config/        Config (settings), PracticePage (page catalogue), LocalPracticeServer
+│   ├── driver/        DriverFactory (builds browsers), DriverManager (one per thread)
+│   ├── pages/         BasePage, LoginPage, DashBoardPage, StudentRegistrationPage
+│   │   └── practice/  one page object per letcode.in practice page
+│   ├── seleniumBase/  the course's wrapper-method framework (SeleniumAPI, SeleniumBase, LetCodeBase)
+│   ├── report/        ExtentReports manager and the screenshot-on-failure listener
+│   ├── retry/         RetryAnalyzer and the transformer that applies it
+│   └── support/       Html5DragAndDrop
+├── src/main/java/utils/           Excel and report helpers
+├── src/test/java/
+│   ├── org/letcode/learning/      modules 2 to 12 (m02_buttons ... m12_shadow_dom)
+│   ├── org/letcode/test/          TC001Login (data-driven), TC002Login (page objects)
+│   ├── assessment/                module 1 and the course's assessment exercises
+│   └── testCases/, utils/         demoqa registration, Excel and report demos
+└── src/test/resources/
+    ├── practice-site/   local copies of the practice pages, served over http://localhost
+    ├── testdata/        Excel files for the data-driven tests
+    ├── suites/          TestNG suite XML files
+    └── i18n/            property files for the language example
+```
 
 ## Quick start
 
@@ -33,6 +70,7 @@ Reports after a run:
 | Report | Where |
 | --- | --- |
 | Extent report (with a screenshot for each failure) | `letCodePOM/target/extent-report/index.html` |
+| Allure results (build the HTML with `npx allure generate`) | `letCodePOM/target/allure-results/` |
 | Surefire XML and text results | `letCodePOM/target/surefire-reports/` |
 | Log file | `letCodePOM/target/logs/test-run.log` |
 | Student registration results (PASS or FAIL per row) | `letCodePOM/target/test-results/StudentData-results.xlsx` |
