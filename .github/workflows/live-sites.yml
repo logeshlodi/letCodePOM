@@ -56,5 +56,6 @@ jobs:
             letCodePOM/target/surefire-reports/
             letCodePOM/target/extent-report/
             letCodePOM/target/logs/
+            letCodePOM/target/failures/
           if-no-files-found: warn
           retention-days: 14

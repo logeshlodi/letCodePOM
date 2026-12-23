@@ -1,9 +1,15 @@
 package org.letcode.report;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Base64;
+
 import org.letcode.config.Config;
 import org.letcode.driver.DriverManager;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
 import org.testng.IInvokedMethod;
 import org.testng.IInvokedMethodListener;
 import org.testng.ISuite;
@@ -45,11 +51,30 @@ public class ExtentTestListener implements ITestListener, IInvokedMethodListener
     public void afterInvocation(IInvokedMethod method, ITestResult result) {
         if (method.isTestMethod() && !result.isSuccess() && DriverManager.hasDriver()) {
             try {
-                String png = ((TakesScreenshot) DriverManager.get()).getScreenshotAs(OutputType.BASE64);
+                WebDriver driver = DriverManager.get();
+                String png = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BASE64);
                 result.setAttribute(SCREENSHOT, png);
+                saveEvidence(result, png, driver.getCurrentUrl(), driver.getPageSource());
             } catch (RuntimeException e) {
                 result.setAttribute(SCREENSHOT, null); // the browser may have crashed; the report still gets the error
             }
+        }
+    }
+
+    /**
+     * Also writes the screenshot and the page's HTML to target/failures/, so a failure on a CI
+     * machine can be investigated from the build artifacts without running it again.
+     */
+    private static void saveEvidence(ITestResult result, String base64Png, String url, String html) {
+        String name = result.getTestClass().getRealClass().getSimpleName() + "." + result.getMethod().getMethodName()
+                + "-" + System.currentTimeMillis();
+        Path folder = Path.of("target", "failures");
+        try {
+            Files.createDirectories(folder);
+            Files.write(folder.resolve(name + ".png"), Base64.getDecoder().decode(base64Png));
+            Files.writeString(folder.resolve(name + ".html"), "<!-- " + url + " -->\n" + html);
+        } catch (IOException e) {
+            // Evidence is a help, not a requirement: never let it hide the real test failure.
         }
     }
 
