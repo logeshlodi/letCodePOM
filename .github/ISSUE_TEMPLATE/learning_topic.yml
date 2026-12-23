@@ -1,0 +1,21 @@
+name: New learning topic
+description: Suggest a Selenium topic or a letcode.in practice page to add
+labels: [enhancement, learning]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      placeholder: "Calendar widgets on letcode.in/calendar"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it worth learning?
+      description: Where it shows up in real projects or interviews.
+  - type: textarea
+    id: example
+    attributes:
+      label: Example idea
+      description: A page, scenario or interview question the module could cover.
