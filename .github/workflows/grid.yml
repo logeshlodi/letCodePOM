@@ -20,7 +20,6 @@ concurrency:
 
 defaults:
   run:
-    working-directory: letCodePOM
     shell: bash
 
 env:
@@ -82,9 +81,9 @@ jobs:
         with:
           name: grid-test-reports-${{ matrix.browser }}
           path: |
-            letCodePOM/target/surefire-reports/
-            letCodePOM/target/allure-results/
-            letCodePOM/target/logs/
-            letCodePOM/target/failures/
+            target/surefire-reports/
+            target/allure-results/
+            target/logs/
+            target/failures/
           if-no-files-found: warn
           retention-days: 14

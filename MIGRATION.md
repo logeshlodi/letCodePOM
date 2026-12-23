@@ -1,6 +1,6 @@
 # Migration notes: phase 1 (foundation)
 
-What changed when the 2021–2024 project was modernized, and why. Paths are inside `letCodePOM/`.
+What changed when the 2021–2024 project was modernized, and why. Paths are relative to the repository root (the project sat in a `letCodePOM/` subfolder until December 2026).
 
 ## Build
 
