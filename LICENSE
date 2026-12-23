@@ -24,6 +24,6 @@ SOFTWARE.
 Credit: the wrapper-method design (SeleniumAPI / SeleniumBase) and the original
 exercises follow the "LetCode with Koushik" Selenium course by Koushik
 Chatterjee (https://letcode.in). The practice pages under
-letCodePOM/src/test/resources/practice-site are simplified local copies made
+src/test/resources/practice-site are simplified local copies made
 for offline testing; the real pages belong to their owners (letcode.in,
 the-internet.herokuapp.com by Elemental Selenium, and demoqa.com by ToolsQA).

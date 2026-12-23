@@ -55,7 +55,6 @@ letCodePOM/
 You need **JDK 25** and **Chrome**, Firefox or Edge. Maven is not needed: the wrapper (`mvnw`) downloads it.
 
 ```bash
-cd letCodePOM
 ./mvnw verify                    # every test, against the local practice pages (no internet)
 ./mvnw verify -Plive             # the same tests against the real demo websites
 ./mvnw verify -Dbrowser=firefox  # another browser (chrome | firefox | edge)
@@ -69,11 +68,11 @@ Reports after a run:
 
 | Report | Where |
 | --- | --- |
-| Extent report (with a screenshot for each failure) | `letCodePOM/target/extent-report/index.html` |
-| Allure results (build the HTML with `npx allure generate`) | `letCodePOM/target/allure-results/` |
-| Surefire XML and text results | `letCodePOM/target/surefire-reports/` |
-| Log file | `letCodePOM/target/logs/test-run.log` |
-| Student registration results (PASS or FAIL per row) | `letCodePOM/target/test-results/StudentData-results.xlsx` |
+| Extent report (with a screenshot for each failure) | `target/extent-report/index.html` |
+| Allure results (build the HTML with `npx allure generate`) | `target/allure-results/` |
+| Surefire XML and text results | `target/surefire-reports/` |
+| Log file | `target/logs/test-run.log` |
+| Student registration results (PASS or FAIL per row) | `target/test-results/StudentData-results.xlsx` |
 
 ### Running a TestNG suite XML file
 
@@ -89,7 +88,7 @@ instead of by suite file. The suite files in `src/test/resources/suites` still w
 
 ## Settings
 
-Every setting is in `letCodePOM/src/main/resources/config.properties`, and each one can be overridden
+Every setting is in `src/main/resources/config.properties`, and each one can be overridden
 by a `-D` system property or an environment variable (`grid.url` is read from `GRID_URL`). Real
 secrets belong in environment variables or your CI's secret store, never in a committed file.
 
@@ -121,8 +120,8 @@ asks for a page, so downloads, frames and windows behave as they do on a real si
 
 ## Learning modules
 
-Each module is a test class in `letCodePOM/src/test/java/org/letcode/learning`, with its page
-object in `letCodePOM/src/main/java/org/letcode/pages/practice`. Run one module with
+Each module is a test class in `src/test/java/org/letcode/learning`, with its page
+object in `src/main/java/org/letcode/pages/practice`. Run one module with
 `./mvnw verify -Dtest=ButtonsTest`, or all of them in order with
 `./mvnw test-compile exec:exec -Dsuite=learning`.
 

@@ -2,6 +2,11 @@
 
 All notable changes to this learning project. Dates are in YYYY-MM-DD.
 
+## Project folder flattened (December 2026)
+
+- The project files moved from the `letCodePOM/` subfolder to the repository root, so a clone opens
+  straight into the project. CI, Dependabot, ignore rules and docs now use root paths.
+
 ## [2.0.0] - unreleased
 
 The December 2026 modernization, delivered in four pull requests.
