@@ -19,10 +19,6 @@ public class DashBoardPage extends BasePage {
         visible(logoutButton); // only on this page, so it proves the login finished
     }
 
-    private static boolean isStale(WebElement e) {
-        try { e.isDisplayed(); return false; } catch (org.openqa.selenium.StaleElementReferenceException x) { return true; }
-    }
-
     public String getHeading() {
         return text(heading);
     }
@@ -44,17 +40,6 @@ public class DashBoardPage extends BasePage {
         WebElement link = visible(logoutButton);
         String clicked = link.getDomProperty("outerHTML");
         link.click();
-        try { Thread.sleep(3000); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
-        System.out.println("PROBE after click url=" + driver.getCurrentUrl() + " stale?" + isStale(link)
-                + " active=" + ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("return document.activeElement.outerHTML.slice(0,120) + ' | ' + document.readyState + ' | ' + location.href"));
-        if (driver.getCurrentUrl().equals(secureUrl)) {
-            Object atPoint = ((org.openqa.selenium.JavascriptExecutor) driver).executeScript(
-                "var r=arguments[0].getBoundingClientRect(); var e=document.elementFromPoint(r.x+r.width/2, r.y+r.height/2); return (e?e.outerHTML.slice(0,200):'none') + ' rect=' + JSON.stringify(r)", link);
-            System.out.println("PROBE element at link centre: " + atPoint);
-            link.sendKeys(org.openqa.selenium.Keys.ENTER);
-            try { Thread.sleep(3000); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
-            System.out.println("PROBE after ENTER url=" + driver.getCurrentUrl());
-        }
         wait.withMessage(() -> "Still on " + driver.getCurrentUrl() + " after clicking " + clicked)
                 .until(d -> !secureUrl.equals(d.getCurrentUrl()));
         return new LoginPage(driver).waitUntilLoaded();

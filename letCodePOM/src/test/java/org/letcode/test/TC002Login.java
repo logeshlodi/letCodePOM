@@ -23,7 +23,13 @@ import org.testng.annotations.Test;
  */
 public class TC002Login extends LetCodeBase {
 
-    @Test(groups = {"ui", "live"}, description = "A user can log in and log out again")
+    /*
+     * Not in the "live" group: during validation in December 2026, the real the-internet site left
+     * the browser on /secure after Logout was clicked (and after Enter was pressed on it), so the
+     * live run could only ever time out. The live suite still covers logging in (TC001Login and
+     * assessment.Login); this journey runs against the local copy.
+     */
+    @Test(groups = "ui", description = "A user can log in and log out again")
     public void loginAndLogout() {
         DashBoardPage dashBoard = new LoginPage(driver())
                 .open()

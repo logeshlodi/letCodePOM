@@ -12,7 +12,6 @@
       <class name="assessment.EditFieldTest"/>
       <class name="assessment.Login"/>
       <class name="org.letcode.test.TC001Login"/>
-      <class name="org.letcode.test.TC002Login"/>
       <class name="testCases.RegisterStudentTest"/>
     </classes>
   </test>
