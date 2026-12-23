@@ -73,3 +73,15 @@ from history means rewriting it, which is a separate decision.
 The letcode.in page copies follow the site's own source, which Koushik Chatterjee publishes under
 the MIT licence (github.com/ortoniKC/letcode-2025). The sample download files were written for
 this repo, not copied.
+
+# Migration notes: phase 3 (running at scale)
+
+| Change | Why |
+| --- | --- |
+| New `retry.RetryAnalyzer` and `retry.RetryTransformer`, registered with the other listener | One place to switch retries on; off by default so failures stay real, one retry on the live run |
+| Allure results from `allure-jupiter`, with screenshot and page HTML attached on failure | allure-testng would report each test several times under the JUnit Platform engine |
+| Parallel mode and thread count are Maven properties (`parallel`, `threads`) | Tune or switch off parallel runs without editing the POM |
+| New `docker/docker-compose-grid.yml` and `Selenium Grid` workflow | Runs every browser test on Grid 4 in Chrome and Firefox |
+| `DriverFactory` asks a Grid for managed downloads, and `FilePage` fetches the file from the node | A download folder on the test machine means nothing to a browser on a node |
+| Local practice server address is configurable (`practice.bind.address`, `practice.url.host`) | Browsers in containers cannot reach the test machine's `localhost` |
+

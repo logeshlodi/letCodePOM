@@ -19,6 +19,11 @@ import com.sun.net.httpserver.HttpServer;
  * it looks like a real site. Serving the same files over http://localhost behaves like a real
  * website, needs no install, and starts in milliseconds on a free port the first time a test
  * asks for a page.
+ *
+ * <p>By default it listens on this machine only (127.0.0.1). A browser on a Selenium Grid in
+ * Docker runs on another machine as far as the network goes, so for a Grid run set
+ * {@code practice.bind.address=0.0.0.0} and {@code practice.url.host=host.docker.internal}: the
+ * server then accepts the node's requests and the pages are addressed by a name the node knows.
  */
 final class LocalPracticeServer {
 
@@ -46,11 +51,13 @@ final class LocalPracticeServer {
 
     private static String start() {
         try {
-            HttpServer server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
+            String bind = Config.get("practice.bind.address", "127.0.0.1");
+            String host = Config.get("practice.url.host", "localhost");
+            HttpServer server = HttpServer.create(new InetSocketAddress(InetAddress.getByName(bind), 0), 0);
             server.createContext("/", LocalPracticeServer::serve);
             server.start();
             Runtime.getRuntime().addShutdownHook(new Thread(() -> server.stop(0)));
-            return "http://localhost:" + server.getAddress().getPort() + "/";
+            return "http://" + host + ":" + server.getAddress().getPort() + "/";
         } catch (IOException e) {
             throw new UncheckedIOException("Could not start the local practice server", e);
         }

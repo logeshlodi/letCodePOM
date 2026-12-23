@@ -57,10 +57,10 @@ public class ConfigTest {
 
     @Test(groups = "unit", description = "Local pages are served on localhost; live pages are the real sites")
     public void practicePageUrls() {
-        assertThat(PracticePage.LOGIN.url(false)).startsWith("http://localhost:").endsWith("/login.html");
+        assertThat(PracticePage.LOGIN.url(false)).startsWith("http://" + Config.get("practice.url.host", "localhost") + ":").endsWith("/login.html");
         assertThat(PracticePage.LOGIN.url(true)).isEqualTo("https://the-internet.herokuapp.com/login");
         assertThat(PracticePage.BUTTONS.url(true)).isEqualTo("https://letcode.in/button");
-        assertThat(PracticePage.CSS_PROPERTIES.url(true)).as("local-only page stays local").startsWith("http://localhost:");
+        assertThat(PracticePage.CSS_PROPERTIES.url(true)).as("local-only page stays local").startsWith("http://" + Config.get("practice.url.host", "localhost") + ":");
     }
 
     @Test(groups = "unit", description = "The local practice server serves every page and file")

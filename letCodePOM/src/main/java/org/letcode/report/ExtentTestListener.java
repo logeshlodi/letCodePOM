@@ -18,7 +18,11 @@ import org.testng.ITestListener;
 import org.testng.ITestResult;
 
 import com.aventstack.extentreports.ExtentTest;
+
 import com.aventstack.extentreports.MediaEntityBuilder;
+
+import io.qameta.allure.Allure;
+import io.qameta.allure.AttachmentOptions;
 
 /**
  * A TestNG listener that writes every test into the Extent report, with no code in the tests.
@@ -54,7 +58,15 @@ public class ExtentTestListener implements ITestListener, IInvokedMethodListener
                 WebDriver driver = DriverManager.get();
                 String png = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BASE64);
                 result.setAttribute(SCREENSHOT, png);
-                saveEvidence(result, png, driver.getCurrentUrl(), driver.getPageSource());
+                String html = driver.getPageSource();
+                saveEvidence(result, png, driver.getCurrentUrl(), html);
+                // The same evidence in the Allure report, attached to the failing test.
+                Allure.attachment("Screen at failure", "image/png",
+                        new java.io.ByteArrayInputStream(Base64.getDecoder().decode(png)),
+                        AttachmentOptions.withFileExtension("png"));
+                Allure.attachment("Page HTML at failure", "text/html",
+                        new java.io.ByteArrayInputStream(html.getBytes(java.nio.charset.StandardCharsets.UTF_8)),
+                        AttachmentOptions.withFileExtension("html"));
             } catch (RuntimeException e) {
                 result.setAttribute(SCREENSHOT, null); // the browser may have crashed; the report still gets the error
             }

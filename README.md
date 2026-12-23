@@ -62,6 +62,9 @@ secrets belong in environment variables or your CI's secret store, never in a co
 | `headless` | `false` | `true` hides the browser; always on when the `CI` variable is set |
 | `grid.url` | empty | a Selenium Grid address, for example `http://localhost:4444` |
 | `timeout.explicit` | `10` | seconds an explicit wait waits |
+| `retry.count` | `0` | extra attempts for a failed test (the live run uses `1`) |
+| `parallel` / `threads` | `classes` / `3` | Maven properties: `-Dparallel=methods -Dthreads=4`, or `-Dparallel=none` |
+| `practice.bind.address` / `practice.url.host` | `127.0.0.1` / `localhost` | where the local practice pages are served; see Selenium Grid |
 
 ## Practice sites
 
@@ -99,6 +102,49 @@ object in `letCodePOM/src/main/java/org/letcode/pages/practice`. Run one module 
 | 10 | `m10_drag_and_drop` | Actions.dragAndDropBy, and HTML5 drag and drop through JavaScript |
 | 11 | `m11_files` | Upload with sendKeys(path), download to a known folder |
 | 12 | `m12_shadow_dom` | getShadowRoot for open roots; what closed roots mean |
+
+## Running at scale
+
+### Parallel runs
+
+Every test class gets its own browser on its own thread (`DriverManager` keeps one driver per
+thread in a `ThreadLocal`), so the default build runs three classes at once. Change it with
+`-Dparallel=methods|classes|none` and `-Dthreads=N`. The live run uses one browser at a time,
+to be kind to the shared demo sites.
+
+### Retry
+
+`RetryTransformer` gives every test `RetryAnalyzer`, which retries a failed test up to
+`retry.count` times. The default is 0, because a retry hides a flaky test instead of fixing it.
+The live run sets 1, because public sites go slow or down now and then. Every retry is logged and
+shows in the reports as a skipped first attempt.
+
+### Allure report
+
+Each run writes Allure results to `target/allure-results`, with the screenshot and page HTML
+attached to every failed browser test. Build the report with the Allure 3 command line (Node.js):
+
+```
+npx allure generate target/allure-results -o target/allure-report
+npx allure open target/allure-report
+```
+
+CI publishes it as the `allure-report` artifact. The ExtentReports HTML in `target/extent-report`
+is still written too.
+
+### Selenium Grid in Docker
+
+```
+docker compose -f docker/docker-compose-grid.yml up -d
+./mvnw verify -Dtest.groups=ui -Dgrid.url=http://localhost:4444 -Dpractice.bind.address=0.0.0.0 -Dpractice.url.host=host.docker.internal
+docker compose -f docker/docker-compose-grid.yml down
+```
+
+Add `-Dbrowser=firefox` for the Firefox node. The Grid console is at http://localhost:4444, and
+http://localhost:7900 shows the Chrome node's screen while tests run. The two `practice.*`
+settings are needed because a browser inside a container sees its own `localhost`, not yours.
+Uploads work through `LocalFileDetector`, and downloads through Grid's managed downloads. The
+`Selenium Grid` workflow runs every browser test this way in Chrome and Firefox.
 
 ## What changed in 2026
 
