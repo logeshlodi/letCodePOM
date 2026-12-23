@@ -1,0 +1,15 @@
+/* Shared look for the local practice pages. Plain on purpose: the pages exist for the tests. */
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 48rem; color: #222; }
+.row { margin: 0.75rem 0; }
+label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+input, textarea, button { font: inherit; padding: 0.4rem 0.6rem; }
+.flash { padding: 0.75rem; border-radius: 4px; margin-bottom: 1rem; }
+.flash.success { background: #d4edda; }
+.flash.error { background: #f8d7da; }
+.flash .close { float: right; text-decoration: none; }
+/* Like demoqa: the radio button itself is hidden and its label is what a user clicks. */
+.radios input[type=radio] { opacity: 0; width: 0; margin: 0; }
+.radios label { display: inline-block; margin-right: 1rem; font-weight: normal; cursor: pointer; }
+.modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; }
+.modal[hidden] { display: none; }
+.modal-content { background: #fff; padding: 1.5rem; border-radius: 6px; }

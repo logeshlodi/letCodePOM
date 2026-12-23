@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Log4j 2 settings: INFO and above to the console, DEBUG and above to target/logs/test-run.log. -->
+<Configuration status="WARN">
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} %-5level [%t] %c{1} - %msg%n"/>
+        </Console>
+        <File name="File" fileName="target/logs/test-run.log" append="false">
+            <PatternLayout pattern="%d{ISO8601} %-5level [%t] %c - %msg%n"/>
+        </File>
+    </Appenders>
+    <Loggers>
+        <Logger name="org.letcode" level="debug" additivity="false">
+            <AppenderRef ref="Console" level="info"/>
+            <AppenderRef ref="File"/>
+        </Logger>
+        <Root level="warn">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+        </Root>
+    </Loggers>
+</Configuration>

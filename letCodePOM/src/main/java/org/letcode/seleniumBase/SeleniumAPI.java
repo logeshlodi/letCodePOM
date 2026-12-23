@@ -1,124 +1,68 @@
 package org.letcode.seleniumBase;
 
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 
+/**
+ * The wrapper methods a test can call instead of the raw WebDriver API.
+ *
+ * <p>Why a wrapper: waiting, logging and error messages are written once here instead of in
+ * every test. This interface design comes from the LetCode with Koushik Selenium course.
+ */
 public interface SeleniumAPI {
-	/**
-	 * This method will launch the chrome browser with the given URL
-	 * @author LetCode - koushik Chatterjee
-	 * @param url
-	 * @exception NullPointerException, InvalidArgumentException
-	 */
 
-	void setUp(String url);
+    /** Starts the browser from the settings (Chrome by default) and opens {@code url}. */
+    void setUp(String url);
 
-	/**
-	 * This method will launch the given browser with the given URL
-	 * @author LetCode - koushik Chatterjee
-	 * @param url
-	 * @param browserName
-	 */
+    /** Starts the given browser and opens {@code url}. */
+    void setUp(Browser browserName, String url);
 
-	void setUp(Browser browserName, String url);
+    /** Closes the current window. The browser keeps running if other windows are open. */
+    void close();
 
-	/**
-	 *	This function is used to close the active browser
-	 * 	@author LetCode - koushik Chatterjee
-	 *
-	 */
-	void close();
+    /** Ends the browser session and closes every window. Always call this when a test ends. */
+    void quit();
 
-	/**
-	 *	This function is used to quit the driver instance
-	 * 	@author LetCode - koushik Chatterjee
-	 *
-	 */
-	void quit();
+    /**
+     * Finds an element, waiting up to the explicit timeout for it to be in the page.
+     *
+     * @param type  locator strategy, for example {@link Locators#id}
+     * @param value locator value, for example "username"
+     * @return the element; never {@code null}
+     * @throws org.openqa.selenium.TimeoutException if the element does not appear in time
+     */
+    WebElement element(Locators type, String value);
 
-	/**
-	 * This method is used to find any webelement with in the page
-	 * @author LetCode - koushik Chatterjee
-	 * @param type - element type eg - id, name or linkText
-	 * @param value - element value
-	 * @return WebElement
-	 */
+    /** Switches to the browser tab or window at position {@code i}, counting from 0. */
+    void switchToWindow(int i);
 
-	WebElement element(Locators type, String value);
+    /** Selects the option of a {@code <select>} whose value attribute is {@code value}. */
+    void selectValue(WebElement ele, String value);
 
-	/**
-	 * This function is used to switch to specific tab
-	 * @author LetCode - koushik Chatterjee
-	 * @param i
-	 */
-	
-	void switchToWindow(int i);
+    /** Selects the option of a {@code <select>} whose visible text is {@code text}. */
+    void selectText(WebElement ele, String text);
 
-	/**
-	 * This function is used to select the dropdown with the given value
-	 * @author LetCode - koushik Chatterjee
-	 * @param ele
-	 * @param value
-	 */
+    /** Selects the option of a {@code <select>} at {@code position}, counting from 0. */
+    void selectIndex(WebElement ele, int position);
 
-	void selectValue(WebElement ele, String value);
+    /** Waits until the element is clickable, then clicks it. */
+    void click(WebElement ele);
 
+    /** Waits until the element is visible, clears it and types {@code testData}. */
+    void type(WebElement ele, String testData);
 
-	/**
-	 * This function is used to select the dropdown with the given text
-	 * @author LetCode - koushik Chatterjee
-	 * @param ele
-	 * @param text
-	 */
+    /** Like {@link #type(WebElement, String)}, then presses {@code keys}, for example Keys.ENTER. */
+    void type(WebElement ele, String testData, Keys keys);
 
-	void selectText(WebElement ele, String text);
+    /** Waits until the element is visible and types {@code testData} after the existing text. */
+    void appendText(WebElement ele, String testData);
 
-	/**
-	 * This function is used to select the dropdown with the given index
-	 * @author LetCode - koushik Chatterjee
-	 * @param ele
-	 * @param position
-	 */
-	void selectIndex(WebElement ele, int position);
-	
-	/**
-	 * This function will wait until the element is clickable and then click
-	 * @param ele
-	 */
+    /** The title of the current page. */
+    String getTitle();
 
-	void click(WebElement ele);
-	
-	/**
-	 * This function will wait until the element is ready and clear the existing value and type
-	 * @param ele
-	 */
-	
-	void type(WebElement ele, String testData);
-	
-	/**
-	 * This function will wait until the element is ready and gets the input
-	 * @param ele
-	 */
-	
-	void appendText(WebElement ele, String testData);
-	
-	/**	
-	 * This function return the active page title
-	 * @return String
-	 */
+    /** The address of the current page. */
+    String getURL();
 
-	String getTitle();
-
-	/**	
-	 * This function return the active page URL
-	 * @return String
-	 */
-	
-	String getURL();
-	
-	/**	
-	 * This function return the element is visible or not
-	 * @return boolean
-	 */
-
-	boolean isDisplayed(WebElement ele);
+    /** {@code true} if the element is shown on the page. */
+    boolean isDisplayed(WebElement ele);
 }

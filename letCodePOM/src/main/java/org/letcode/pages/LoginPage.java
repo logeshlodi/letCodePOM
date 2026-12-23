@@ -1,83 +1,79 @@
 package org.letcode.pages;
 
-import java.time.Duration;
-
-import org.letcode.seleniumBase.LetCodeBase;
+import org.letcode.config.PracticePage;
 import org.openqa.selenium.By;
-import org.openqa.selenium.remote.RemoteWebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.WebDriver;
 
-public class LoginPage extends LetCodeBase{
+/**
+ * Login page: the-internet.herokuapp.com/login, or its local copy practice-site/login.html.
+ *
+ * <p>The original version targeted phptravels.net, which now blocks automated browsers.
+ * the-internet is maintained by the Selenium community (Elemental Selenium and Sauce Labs) for
+ * exactly this kind of practice.
+ *
+ * <p>Design notes:
+ * <ul>
+ *   <li>Locators are private {@code By} fields: tests cannot reach into the page.</li>
+ *   <li>Fluent API: methods that stay on the page return {@code this}, so steps chain.</li>
+ *   <li>Methods that move to another page return that page object, so the flow is typed.</li>
+ * </ul>
+ */
+public class LoginPage extends BasePage {
 
-	public LoginPage(RemoteWebDriver driver) {
-		this.driver  = driver;
+    private final By username = By.id("username");
+    private final By password = By.id("password");
+    private final By loginButton = By.cssSelector("button[type='submit']");
+    private final By flash = By.id("flash");
 
-	}
+    public LoginPage(WebDriver driver) {
+        super(driver);
+    }
 
-	//	RemoteWebDriver driver = null;
-	// locators
-	public boolean getUsernameLabel(){
-		//driver.switchTo().frame(0);
-		// wait
-		//return driver.findElement(By.xpath("//label[@for='user_name']")).isDisplayed();
-		return driver.findElement(By.name("email")).isDisplayed();
-	}
-	public boolean getPasswordLabel(){
-		//return driver.findElement(By.xpath("//label[@for='user_password']")).isDisplayed();
-		return driver.findElement(By.name("password")).isDisplayed();
-	}
-	/*
-	 * public boolean getLanguageLabel(){ return
-	 * driver.findElement(By.xpath("//label[@for='language_select']")).isDisplayed()
-	 * ; }
-	 */
+    /** Opens the login page for the current environment (local copy or live site). */
+    public LoginPage open() {
+        driver.get(PracticePage.LOGIN.url());
+        visible(username);
+        return this;
+    }
 
-	// actions
-	/**
-	 * @description - get the data from user and type on the user name field
-	 * @param username -  pass the user to be login
-	 * @return 
-	 */
-	public LoginPage enterUserName(String username){
-		driver.findElement(By.name("email")).sendKeys(username);
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(300));
-		return this;
-	}
-	public LoginPage enterUserPassword(String password){
-		driver.findElement(By.name("password")).sendKeys(password);
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(300));
-		return this;
-	}
+    public boolean isUsernameFieldDisplayed() {
+        return isDisplayed(username);
+    }
 
-	/*
-	 * public LoginPage selectLanguage(String lang) { WebElement languageDD =
-	 * driver.findElement(By.id("language_select")); new
-	 * Select(languageDD).selectByVisibleText(lang); return this; }
-	 */
-	
-	public DashBoardPage clickLogin() {
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
-		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("bodyload")));
+    public boolean isPasswordFieldDisplayed() {
+        return isDisplayed(password);
+    }
 
+    public LoginPage enterUserName(String user) {
+        type(username, user);
+        return this;
+    }
 
-		driver.findElement(By.xpath("//button[@id='submitBTN']")).click();
-		return new DashBoardPage();
-	}
-	public ForgotPassWordPage  clickForgotPassword(){
-		driver.findElement(By.linkText("Forgot Password ?")).click();
-		return new ForgotPassWordPage();
-	}
-	/**
-	 * @description this function used to login into the service now application
-	 * @param username
-	 * @param pass
-	 */
-	public void login(String username, String pass) {
-		//driver.switchTo().frame(0);
-		enterUserName(username);
-		enterUserPassword(pass);
-		clickLogin();
-	}
+    public LoginPage enterUserPassword(String pass) {
+        type(password, pass);
+        return this;
+    }
 
+    /** Clicks Login when the details are right: the next page is the secure area. */
+    public DashBoardPage clickLogin() {
+        click(loginButton);
+        return new DashBoardPage(driver);
+    }
+
+    /** Clicks Login when the details are wrong: the browser stays here and shows an error. */
+    public LoginPage clickLoginExpectingError() {
+        click(loginButton);
+        visible(flash);
+        return this;
+    }
+
+    /** The message in the coloured banner, without the close button's "×". */
+    public String getFlashMessage() {
+        return text(flash).replace("×", "").trim();
+    }
+
+    /** The whole successful login in one step, for tests that are about what comes after it. */
+    public DashBoardPage login(String user, String pass) {
+        return enterUserName(user).enterUserPassword(pass).clickLogin();
+    }
 }

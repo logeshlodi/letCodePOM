@@ -1,1 +1,26 @@
 /target/
+/test-output/
+*.log
+.idea/
+*.iml
+.env
+.env.*
+!.env.example
+
+# IDE metadata: regenerated from pom.xml by Eclipse (m2e), IntelliJ and VS Code
+.classpath
+.project
+.settings/
+.vscode/*
+!.vscode/extensions.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Allure: local report history cache
+.allure/
+
+# Test output written by older TestNG and Extent versions into the project folder
+TestReport.html
+
