@@ -71,9 +71,34 @@ secrets belong in environment variables or your CI's secret store, never in a co
 | Login page objects | [the-internet.herokuapp.com/login](https://the-internet.herokuapp.com/login) | `practice-site/login.html` |
 | Data-driven form | [demoqa.com practice form](https://demoqa.com/automation-practice-form) | `practice-site/student-form.html` |
 | Attributes and CSS | none | `practice-site/css-properties.html` |
+| Learning modules 2 to 12 | [letcode.in workspace](https://letcode.in/test) | `practice-site/<page>.html` |
 
-The local copies keep the element ids of the real pages, so one page object works against both,
-and the default build never depends on someone else's website being up.
+The local copies keep the element ids and behaviour of the real pages, so one page object works
+against both, and the default build never depends on someone else's website being up. A tiny web
+server built into the JDK serves them on `http://localhost` (a free port) the first time a test
+asks for a page, so downloads, frames and windows behave as they do on a real site.
+
+## Learning modules
+
+Each module is a test class in `letCodePOM/src/test/java/org/letcode/learning`, with its page
+object in `letCodePOM/src/main/java/org/letcode/pages/practice`. Run one module with
+`./mvnw verify -Dtest=ButtonsTest`, or all of them in order with
+`./mvnw test-compile exec:exec -Dsuite=learning`.
+
+| # | Module | What it teaches |
+| --- | --- | --- |
+| 1 | `assessment.EditFieldTest` | Locators, sendKeys, clear, getDomProperty, isEnabled |
+| 2 | `m02_buttons` | Navigation commands, getLocation, getSize, getCssValue, Actions click-and-hold |
+| 3 | `m03_dropdowns` | Select by text, index and value; multiple selection |
+| 4 | `m04_radio_and_checkbox` | isSelected, isEnabled, and finding a real bug |
+| 5 | `m05_alerts` | switchTo().alert(): accept, dismiss, prompt; HTML modals |
+| 6 | `m06_waits` | WebDriverWait and FluentWait instead of Thread.sleep |
+| 7 | `m07_frames` | switchTo().frame, parentFrame, defaultContent, nested frames |
+| 8 | `m08_windows` | Window handles, switching, close versus quit |
+| 9 | `m09_tables` | Reading cells, summing a column, acting on a row, checking sorting |
+| 10 | `m10_drag_and_drop` | Actions.dragAndDropBy, and HTML5 drag and drop through JavaScript |
+| 11 | `m11_files` | Upload with sendKeys(path), download to a known folder |
+| 12 | `m12_shadow_dom` | getShadowRoot for open roots; what closed roots mean |
 
 ## What changed in 2026
 

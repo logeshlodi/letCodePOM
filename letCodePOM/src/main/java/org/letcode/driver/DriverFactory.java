@@ -1,6 +1,8 @@
 package org.letcode.driver;
 
 import java.net.URL;
+import java.nio.file.Path;
+import java.util.Map;
 import java.util.Optional;
 
 import org.apache.logging.log4j.LogManager;
@@ -15,6 +17,7 @@ import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebDriver;
 
 /**
@@ -35,19 +38,27 @@ public final class DriverFactory {
 
     /** A driver for the browser in the settings. */
     public static WebDriver create() {
-        return create(Config.browser());
+        return create(Config.browser(), null);
     }
 
-    /** A driver for the given browser, local or on a Selenium Grid depending on the settings. */
-    public static WebDriver create(Browser browser) {
+    /**
+     * A driver for the given browser, local or on a Selenium Grid depending on the settings.
+     *
+     * @param downloadDir where the browser saves downloads without asking, or {@code null} for its default
+     */
+    public static WebDriver create(Browser browser, Path downloadDir) {
         boolean headless = Config.headless();
-        Capabilities options = options(browser, headless);
+        Capabilities options = options(browser, headless, downloadDir);
         Optional<URL> grid = Config.gridUrl();
 
         WebDriver driver;
         if (grid.isPresent()) {
             LOG.info("Starting {} on Selenium Grid {} (headless={})", browser, grid.get(), headless);
-            driver = new RemoteWebDriver(grid.get(), options);
+            RemoteWebDriver remote = new RemoteWebDriver(grid.get(), options);
+            // File uploads: sendKeys(path) on a remote browser needs the file sent to the Grid node.
+            // LocalFileDetector does that transparently. Without it, uploads fail on a Grid.
+            remote.setFileDetector(new LocalFileDetector());
+            driver = remote;
         } else {
             LOG.info("Starting {} locally (headless={})", browser, headless);
             driver = switch (browser) {
@@ -60,13 +71,16 @@ public final class DriverFactory {
         return driver;
     }
 
-    static Capabilities options(Browser browser, boolean headless) {
+    static Capabilities options(Browser browser, boolean headless, Path downloadDir) {
         return switch (browser) {
             case CHROME -> {
                 ChromeOptions chrome = new ChromeOptions();
                 chrome.addArguments("--window-size=1920,1080", "--disable-search-engine-choice-screen");
                 if (headless) {
                     chrome.addArguments("--headless=new");
+                }
+                if (downloadDir != null) {
+                    chrome.setExperimentalOption("prefs", chromiumDownloadPrefs(downloadDir));
                 }
                 yield chrome;
             }
@@ -76,6 +90,9 @@ public final class DriverFactory {
                 if (headless) {
                     edge.addArguments("--headless=new");
                 }
+                if (downloadDir != null) {
+                    edge.setExperimentalOption("prefs", chromiumDownloadPrefs(downloadDir));
+                }
                 yield edge;
             }
             case FIREFOX -> {
@@ -84,8 +101,26 @@ public final class DriverFactory {
                 if (headless) {
                     firefox.addArguments("-headless");
                 }
+                if (downloadDir != null) {
+                    firefox.addPreference("browser.download.folderList", 2); // 2 = use the folder below
+                    firefox.addPreference("browser.download.dir", downloadDir.toAbsolutePath().toString());
+                    firefox.addPreference("browser.download.useDownloadDir", true);
+                    firefox.addPreference("browser.helperApps.neverAsk.saveToDisk",
+                            "text/plain,application/pdf,application/octet-stream,"
+                                    + "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+                    firefox.addPreference("pdfjs.disabled", true);
+                }
                 yield firefox;
             }
         };
+    }
+
+    /** Chrome and Edge: save downloads into the folder without a "Save as" dialog. */
+    private static Map<String, Object> chromiumDownloadPrefs(Path downloadDir) {
+        return Map.of(
+                "download.default_directory", downloadDir.toAbsolutePath().toString(),
+                "download.prompt_for_download", false,
+                "plugins.always_open_pdf_externally", true,
+                "safebrowsing.enabled", true);
     }
 }

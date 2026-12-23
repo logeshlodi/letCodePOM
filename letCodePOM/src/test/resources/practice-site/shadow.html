@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!--
+  Local practice copy of https://letcode.in/shadow (letcode.in source: MIT, Koushik Chatterjee):
+  one open shadow root, one custom element with a closed shadow root, and one plain closed root.
+-->
+<html lang="en">
+<head><meta charset="utf-8"><title>Shadow DOM | LetCode practice copy</title><link rel="stylesheet" href="practice.css"></head>
+<body>
+<h1>Shadow DOM</h1>
+<div id="open-shadow"></div>
+<my-web-component></my-web-component>
+<div id="close-shadow"></div>
+<script>
+  customElements.define('my-web-component', class extends HTMLElement {
+    constructor() { super(); this.myRoot = this.attachShadow({ mode: 'closed' }); }
+    connectedCallback() {
+      this.myRoot.innerHTML = '<div class="control"><label for="name">Enter your last name</label><input type="text" id="lname"></div>';
+    }
+  });
+  document.getElementById('open-shadow').attachShadow({ mode: 'open' }).innerHTML =
+    '<div class="control"><label for="name">Enter your first name</label><input type="text" id="fname"></div>';
+  document.getElementById('close-shadow').attachShadow({ mode: 'closed' }).innerHTML =
+    '<div class="control"><label for="name">Enter your email</label><input type="text" id="email"></div>';
+</script>
+</body>
+</html>

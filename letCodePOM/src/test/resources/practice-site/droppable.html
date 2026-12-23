@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!--
+  Local practice copy of https://letcode.in/droppable (letcode.in source: MIT, Koushik Chatterjee).
+  Like the real page it uses HTML5 drag and drop (draggable="true" and drag events), which
+  Selenium's Actions cannot drive in Chrome. See Html5DragAndDrop in the framework.
+-->
+<html lang="en">
+<head><meta charset="utf-8"><title>Droppable | LetCode practice copy</title><link rel="stylesheet" href="practice.css">
+<style>.zone { display: inline-block; vertical-align: top; width: 260px; min-height: 160px; border: 2px dashed #999; margin: 1rem; padding: 0.5rem; }</style></head>
+<body>
+<div class="zone" id="source-zone"><h2>Source</h2><div id="draggable" draggable="true"><p>Drag me to my target</p></div></div>
+<div class="zone" id="droppable"><h2>Target</h2><p class="empty">Drop here</p></div>
+<script>
+  var item = document.getElementById('draggable'), target = document.getElementById('droppable');
+  item.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', 'item'); });
+  target.addEventListener('dragover', function (e) { e.preventDefault(); });
+  target.addEventListener('drop', function (e) {
+    e.preventDefault();
+    if (e.dataTransfer.getData('text/plain') !== 'item') return;
+    var moved = document.createElement('div');
+    moved.setAttribute('draggable', 'true');
+    moved.innerHTML = '<p>' + item.textContent.trim() + '</p>';
+    target.querySelector('.empty').remove();
+    target.appendChild(moved);
+    item.remove();
+  });
+</script>
+</body>
+</html>

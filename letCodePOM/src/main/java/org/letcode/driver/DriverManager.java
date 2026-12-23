@@ -1,5 +1,11 @@
 package org.letcode.driver;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.UUID;
+
 import org.letcode.config.Config;
 import org.letcode.seleniumBase.Browser;
 import org.openqa.selenium.WebDriver;
@@ -14,6 +20,7 @@ import org.openqa.selenium.WebDriver;
 public final class DriverManager {
 
     private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
+    private static final ThreadLocal<Path> DOWNLOADS = new ThreadLocal<>();
 
     private DriverManager() {
     }
@@ -28,9 +35,26 @@ public final class DriverManager {
         if (DRIVER.get() != null) {
             throw new IllegalStateException("A browser is already running on this thread. Call quit() first.");
         }
-        WebDriver driver = DriverFactory.create(browser);
+        Path downloads = newDownloadFolder();
+        WebDriver driver = DriverFactory.create(browser, downloads);
         DRIVER.set(driver);
+        DOWNLOADS.set(downloads);
         return driver;
+    }
+
+    /** The folder this thread's browser saves downloads into. */
+    public static Path downloadDirectory() {
+        get(); // fails clearly if no browser is running
+        return DOWNLOADS.get();
+    }
+
+    private static Path newDownloadFolder() {
+        Path folder = Path.of(Config.get("download.dir", "target/downloads"), UUID.randomUUID().toString());
+        try {
+            return Files.createDirectories(folder).toAbsolutePath();
+        } catch (IOException e) {
+            throw new UncheckedIOException("Could not create download folder " + folder, e);
+        }
     }
 
     /** The browser for this thread. Throws if no browser was started on this thread. */
@@ -55,6 +79,7 @@ public final class DriverManager {
                 driver.quit();
             } finally {
                 DRIVER.remove();
+                DOWNLOADS.remove();
             }
         }
     }

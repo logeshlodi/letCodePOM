@@ -59,3 +59,17 @@ from history means rewriting it, which is a separate decision.
 | One static `driver` field | One driver per thread (`DriverManager`) | Safe parallel runs |
 | `RegisterStudentTest` wrote PASS/FAIL into the committed workbook | Writes to `target/test-results/` | The committed file no longer changes on every run |
 | Windows-only paths (`src\\test\\java\\...`) | Classpath resources and `java.nio.file.Path` | Runs on Linux, macOS and Windows |
+
+# Migration notes: phase 2 (learning modules)
+
+| Change | Why |
+| --- | --- |
+| Local practice pages are served on `http://localhost:<free port>` instead of opened as `file:///` | Browsers lock file pages down: download links are ignored and frames and windows behave differently. The JDK's built-in HTTP server needs no install |
+| Eleven new modules under `org.letcode.learning` (buttons to shadow DOM), each with a page object and a local copy of its letcode.in page | Follows the learning order of the letcode.in workspace |
+| `DriverFactory` sets a per-browser download folder, and `LocalFileDetector` on a Grid | File download and upload lessons; uploads to a remote browser need the file sent to the node |
+| New `support.Html5DragAndDrop` | Selenium's Actions cannot drive HTML5 drag and drop in Chrome |
+| New suite `learning.xml` | Runs the modules in order from the IDE or the TestNG launcher |
+
+The letcode.in page copies follow the site's own source, which Koushik Chatterjee publishes under
+the MIT licence (github.com/ortoniKC/letcode-2025). The sample download files were written for
+this repo, not copied.

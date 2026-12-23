@@ -55,10 +55,20 @@ public class ConfigTest {
         Browser.from("chorme");
     }
 
-    @Test(groups = "unit", description = "Local pages resolve to file URLs; live pages to the real sites")
+    @Test(groups = "unit", description = "Local pages are served on localhost; live pages are the real sites")
     public void practicePageUrls() {
-        assertThat(PracticePage.LOGIN.url(false)).startsWith("file:").endsWith("practice-site/login.html");
+        assertThat(PracticePage.LOGIN.url(false)).startsWith("http://localhost:").endsWith("/login.html");
         assertThat(PracticePage.LOGIN.url(true)).isEqualTo("https://the-internet.herokuapp.com/login");
-        assertThat(PracticePage.CSS_PROPERTIES.url(true)).as("local-only page stays local").startsWith("file:");
+        assertThat(PracticePage.BUTTONS.url(true)).isEqualTo("https://letcode.in/button");
+        assertThat(PracticePage.CSS_PROPERTIES.url(true)).as("local-only page stays local").startsWith("http://localhost:");
+    }
+
+    @Test(groups = "unit", description = "The local practice server serves every page and file")
+    public void localServerServesPages() throws Exception {
+        for (PracticePage page : PracticePage.values()) {
+            var connection = (java.net.HttpURLConnection) java.net.URI.create(page.localUrl()).toURL()
+                    .openConnection(java.net.Proxy.NO_PROXY);
+            assertThat(connection.getResponseCode()).as(page.name()).isEqualTo(200);
+        }
     }
 }

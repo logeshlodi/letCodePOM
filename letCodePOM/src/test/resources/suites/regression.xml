@@ -34,4 +34,20 @@
       <class name="testCases.RegisterStudentTest"/>
     </classes>
   </test>
+
+  <test name="Learning modules (letcode.in practice pages, in learning order)">
+    <classes>
+      <class name="org.letcode.learning.m02_buttons.ButtonsTest"/>
+      <class name="org.letcode.learning.m03_dropdowns.DropdownsTest"/>
+      <class name="org.letcode.learning.m04_radio_and_checkbox.RadioAndCheckboxTest"/>
+      <class name="org.letcode.learning.m05_alerts.AlertsTest"/>
+      <class name="org.letcode.learning.m06_waits.WaitsTest"/>
+      <class name="org.letcode.learning.m07_frames.FramesTest"/>
+      <class name="org.letcode.learning.m08_windows.WindowsTest"/>
+      <class name="org.letcode.learning.m09_tables.TablesTest"/>
+      <class name="org.letcode.learning.m10_drag_and_drop.DragAndDropTest"/>
+      <class name="org.letcode.learning.m11_files.FilesTest"/>
+      <class name="org.letcode.learning.m12_shadow_dom.ShadowDomTest"/>
+    </classes>
+  </test>
 </suite>
