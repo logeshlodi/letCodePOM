@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  Local practice copy of the student registration form at https://demoqa.com/automation-practice-form.
+  The element ids, labels and confirmation dialog match the real page, so StudentRegistrationPage
+  works against both. Like the real page, the gender radio buttons are hidden behind their labels.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Practice Form (local practice copy)</title>
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+<h1>Practice Form</h1>
+<h5>Student Registration Form</h5>
+<form id="userForm" novalidate>
+  <div class="row">
+    <input id="firstName" placeholder="First Name" required>
+    <input id="lastName" placeholder="Last Name" required>
+  </div>
+  <div class="row"><input id="userEmail" type="email" placeholder="name@example.com"></div>
+  <div class="row radios">
+    <input type="radio" name="gender" id="gender-radio-1" value="Male"><label for="gender-radio-1">Male</label>
+    <input type="radio" name="gender" id="gender-radio-2" value="Female"><label for="gender-radio-2">Female</label>
+    <input type="radio" name="gender" id="gender-radio-3" value="Other"><label for="gender-radio-3">Other</label>
+  </div>
+  <div class="row"><input id="userNumber" placeholder="Mobile Number" maxlength="10" pattern="\d{10}" required></div>
+  <div class="row"><textarea id="currentAddress" placeholder="Current Address"></textarea></div>
+  <button type="submit" id="submit">Submit</button>
+</form>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-content">
+    <div id="example-modal-sizes-title-lg">Thanks for submitting the form</div>
+    <table id="summary"></table>
+    <button type="button" id="closeLargeModal">Close</button>
+  </div>
+</div>
+
+<script>
+  var form = document.getElementById('userForm');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var gender = document.querySelector('input[name=gender]:checked');
+    var ok = document.getElementById('firstName').value && document.getElementById('lastName').value
+      && gender && /^\d{10}$/.test(document.getElementById('userNumber').value);
+    if (!ok) {
+      form.classList.add('was-validated');
+      return;
+    }
+    var name = document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value;
+    document.getElementById('summary').innerHTML =
+      '<tr><td>Student Name</td><td>' + name + '</td></tr>' +
+      '<tr><td>Gender</td><td>' + gender.value + '</td></tr>';
+    document.getElementById('modal').hidden = false;
+  });
+  document.getElementById('closeLargeModal').addEventListener('click', function () {
+    document.getElementById('modal').hidden = true;
+    form.reset();
+  });
+</script>
+</body>
+</html>

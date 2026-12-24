@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Local practice copy of https://letcode.in/radio (letcode.in source: MIT, Koushik Chatterjee). Same ids, defaults and deliberate bug. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Radio Buttons | LetCode practice copy</title><link rel="stylesheet" href="practice.css"></head>
+<body>
+<h1>Radio</h1>
+<div class="row"><label>Select any one</label>
+  <label class="inline"><input type="radio" name="answer" id="yes" checked><span>Yes</span></label>
+  <label class="inline"><input type="radio" name="answer" id="no"><span>No</span></label></div>
+<div class="row"><label>Confirm you can select only one radio button</label>
+  <label class="inline"><input type="radio" name="one" id="one"><span>Yes</span></label>
+  <label class="inline"><input type="radio" name="one" id="two"><span>No</span></label></div>
+<div class="row"><label>Find the bug</label>
+  <!-- The bug: the two buttons have different names, so both can be selected at once. -->
+  <label class="inline"><input type="radio" name="nobug" id="nobug"><span>Yes</span></label>
+  <label class="inline"><input type="radio" name="bug" id="bug"><span>No</span></label></div>
+<div class="row"><label>Find which one is selected</label>
+  <label class="inline"><input type="radio" name="foobar" id="foo"><span>Foo</span></label>
+  <label class="inline"><input type="radio" name="foobar" id="notfoo" checked><span>Bar</span></label></div>
+<div class="row"><label>Confirm last field is disabled</label>
+  <label class="inline"><input type="radio" name="plan" id="going"><span>Going</span></label>
+  <label class="inline"><input type="radio" name="plan" id="notG"><span>Not going</span></label>
+  <label class="inline"><input type="radio" name="plan" id="maybe" disabled><span>Maybe</span></label></div>
+<div class="row"><label>Find if the checkbox is selected?</label>
+  <label class="inline"><input type="checkbox" checked><span>Remember me</span></label></div>
+<div class="row"><label>Accept the T&amp;C</label>
+  <label class="inline"><input type="checkbox"><span>I agree to the <a>FAKE terms and conditions</a></span></label></div>
+</body>
+</html>

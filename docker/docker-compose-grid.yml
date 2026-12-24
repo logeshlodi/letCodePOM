@@ -1,0 +1,53 @@
+# Selenium Grid 4 on your machine: one hub, a Chrome node and a Firefox node.
+#
+#   docker compose -f docker/docker-compose-grid.yml up -d        (start; the console is http://localhost:4444)
+#   ./mvnw verify -Dtest.groups=ui -Dgrid.url=http://localhost:4444 \
+#       -Dpractice.bind.address=0.0.0.0 -Dpractice.url.host=host.docker.internal   (add -Dbrowser=firefox for Firefox)
+#   docker compose -f docker/docker-compose-grid.yml down         (stop)
+#
+# Why the two practice.* settings: the browsers run inside containers, so "localhost" there means
+# the container, not your machine. The tests' local practice server listens on every address and
+# the pages are addressed as host.docker.internal, which each node maps to your machine below.
+# For the live sites (-Plive) the practice settings are not needed.
+#
+# Watch a test run live: open http://localhost:7900 (Chrome) or http://localhost:7901 (Firefox),
+# password "secret" (the image's documented default for this local-only viewer).
+
+services:
+  selenium-hub:
+    image: selenium/hub:4.55.0
+    ports:
+      - "4442:4442"
+      - "4443:4443"
+      - "4444:4444"
+
+  chrome:
+    image: selenium/node-chrome:4.55.0
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      SE_EVENT_BUS_HOST: selenium-hub
+      SE_NODE_MAX_SESSIONS: "3"
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
+      # Lets the test fetch downloaded files from the node (se:downloadsEnabled).
+      SE_NODE_ENABLE_MANAGED_DOWNLOADS: "true"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "7900:7900"
+
+  firefox:
+    image: selenium/node-firefox:4.55.0
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      SE_EVENT_BUS_HOST: selenium-hub
+      SE_NODE_MAX_SESSIONS: "3"
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
+      SE_NODE_ENABLE_MANAGED_DOWNLOADS: "true"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "7901:7900"

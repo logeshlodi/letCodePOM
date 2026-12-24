@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- Local practice copy of https://letcode.in/alert (letcode.in source: MIT, Koushik Chatterjee). Same ids, texts and modal. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Alert | LetCode practice copy</title><link rel="stylesheet" href="practice.css"></head>
+<body>
+<h1>Alert</h1>
+<div class="row"><label>Accept the Alert</label><button id="accept">Simple Alert</button></div>
+<div class="row"><label>Dismiss the Alert &amp; print the alert text</label><button id="confirm">Confirm Alert</button><div id="confirm-result" hidden></div></div>
+<div class="row"><label>Type your name &amp; accept</label><button id="prompt">Prompt Alert</button><p id="myName" hidden></p></div>
+<div class="row"><label>Sweet alert</label><button id="modern">Modern Alert</button></div>
+<div class="modal" hidden>
+  <div class="modal-content">
+    <p>Modern Alert - Some people address me as sweet alert as well</p>
+    <button aria-label="close">&times;</button>
+  </div>
+</div>
+<script>
+  document.getElementById('accept').onclick = function () { alert('Hey! Welcome to LetCode'); };
+  document.getElementById('confirm').onclick = function () {
+    var r = document.getElementById('confirm-result');
+    r.textContent = 'User selected: ' + (confirm('Are you happy with LetCode?') ? 'OK (True)' : 'Cancel (False)');
+    r.hidden = false;
+  };
+  document.getElementById('prompt').onclick = function () {
+    var name = prompt('Enter your name');
+    if (name !== null) { var p = document.getElementById('myName'); p.textContent = 'Your name is: ' + name; p.hidden = false; }
+  };
+  var modal = document.querySelector('.modal');
+  document.getElementById('modern').onclick = function () { modal.hidden = false; };
+  modal.querySelector('[aria-label=close]').onclick = function () { modal.hidden = true; };
+</script>
+</body>
+</html>

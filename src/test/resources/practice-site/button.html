@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- Local practice copy of https://letcode.in/button (letcode.in source: MIT, Koushik Chatterjee). Same ids and behaviour. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Buttons | LetCode practice copy</title><link rel="stylesheet" href="practice.css"></head>
+<body>
+<h1>Button</h1>
+<div class="row"><label>Goto Home and come back here using driver commands</label><a id="home" class="btn" href="workspace.html">Goto Home</a></div>
+<div class="row"><label>Get the X &amp; Y co-ordinates</label><button id="position">Find Location</button></div>
+<div class="row"><label>Find the color of the button</label><button id="color" style="background-color: rgb(13, 148, 136); color: white">What is my color?</button></div>
+<div class="row"><label>Find the height &amp; width of the button</label><button id="property">How tall &amp; fat I am?</button></div>
+<div class="row"><label>Confirm button is disabled</label><button id="isDisabled" disabled>Disabled</button></div>
+<div class="row"><label>Click and Hold Button</label>
+  <!-- Duplicate id kept on purpose: the real page has it too, which is why the page object uses findElements(...).get(1). -->
+  <button id="isDisabled" class="hold"><h2>Button Hold!</h2></button></div>
+<script>
+  var hold = document.querySelector('button.hold'), timer = null;
+  hold.addEventListener('mousedown', function () {
+    timer = setTimeout(function () { hold.querySelector('h2').textContent = 'Button has been long pressed'; timer = null; }, 500);
+  });
+  ['mouseup', 'mouseleave'].forEach(function (e) { hold.addEventListener(e, function () { if (timer) { clearTimeout(timer); timer = null; } }); });
+</script>
+</body>
+</html>

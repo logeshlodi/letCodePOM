@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- Local practice copy of https://letcode.in/dropdowns (letcode.in source: MIT, Koushik Chatterjee). Same ids, options and messages. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Dropdowns | LetCode practice copy</title><link rel="stylesheet" href="practice.css"></head>
+<body>
+<h1>Dropdown</h1>
+<div class="row"><label for="fruits">Select the apple using visible text</label>
+  <select id="fruits"><option value="header" disabled selected>Select Fruit</option><option value="0">Apple</option><option value="1">Mango</option><option value="2">Orange</option><option value="3">Banana</option><option value="4">Pine Apple</option></select>
+  <p class="result" hidden></p></div>
+<div class="row"><label for="superheros">Select your super hero's</label>
+  <select id="superheros" multiple size="6"><option value="am">Ant-Man</option><option value="aq">Aquaman</option><option value="ta">The Avengers</option><option value="bt">Batman</option><option value="bw">Batwoman</option><option value="bp">Black Panther</option><option value="ca">Captain America</option><option value="cm">Captain Marvel</option><option value="dd">Daredevil</option><option value="ds">Doctor Strange</option><option value="im">Iron Man</option><option value="sm">Spider-Man</option><option value="th">Thor</option><option value="ww">Wonder Woman</option><option value="xm">X-Men</option></select>
+  <p class="result" hidden></p></div>
+<div class="row"><label for="lang">Select the last programming language and print all the options</label>
+  <select id="lang"><option value="js">JavaScript</option><option value="java">Java</option><option value="py">Python</option><option value="swift">Swift</option><option value="sharp">C#</option></select>
+  <p class="result" hidden></p></div>
+<div class="row"><label for="country">Select India using value &amp; print the selected value</label>
+  <select id="country"><option value="Argentina">Argentina</option><option value="Bolivia">Bolivia</option><option value="Brazil">Brazil</option><option value="Chile">Chile</option><option value="Colombia">Colombia</option><option value="Ecuador">Ecuador</option><option value="India">India</option><option value="Paraguay">Paraguay</option><option value="Peru">Peru</option><option value="Suriname">Suriname</option><option value="Uruguay">Uruguay</option><option value="Venezuela">Venezuela</option></select>
+  <p class="result" hidden></p></div>
+<script>
+  document.querySelectorAll('select').forEach(function (select) {
+    select.addEventListener('change', function () {
+      var p = select.parentElement.querySelector('p.result');
+      var text = Array.from(select.selectedOptions).map(function (o) { return o.textContent; }).join(', ');
+      p.textContent = select.id === 'country' ? 'Selected Value: ' + select.value : 'You have selected ' + text;
+      p.hidden = false;
+    });
+  });
+</script>
+</body>
+</html>

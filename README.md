@@ -1,0 +1,195 @@
+# letCodePOM
+
+[![CI](https://github.com/logeshlodi/letCodePOM/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/letCodePOM/actions/workflows/ci.yml)
+[![Selenium Grid](https://github.com/logeshlodi/letCodePOM/actions/workflows/grid.yml/badge.svg)](https://github.com/logeshlodi/letCodePOM/actions/workflows/grid.yml)
+[![Live demo sites](https://github.com/logeshlodi/letCodePOM/actions/workflows/live-sites.yml/badge.svg)](https://github.com/logeshlodi/letCodePOM/actions/workflows/live-sites.yml)
+![Java 25](https://img.shields.io/badge/Java-25-blue)
+![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow)
+
+A learning and interview-preparation repository for **Selenium WebDriver with Java, TestNG and the
+Page Object Model**, started in 2021 on the [LetCode with Koushik](https://letcode.in) course and
+modernized in 2026.
+
+## Documentation
+
+| Read this | For |
+| --- | --- |
+| [Learning roadmap](docs/LEARNING-ROADMAP.md) | The 17 modules in order, each with an exercise and a "done when" check |
+| [Interview preparation](docs/INTERVIEW-PREP.md) | Questions per module at three levels, scenarios, mistakes and trade-offs |
+| [Enterprise perspective](docs/ENTERPRISE-PERSPECTIVE.md) | How each topic shows up in a company framework |
+| [Execution and set-up](docs/EXECUTION-AND-SETUP.md) | Every command, how a run flows, IntelliJ and Eclipse, troubleshooting |
+| [Modernization report](docs/MODERNIZATION-REPORT.md) | Scores, validation results, file-by-file review, dependency and risk reports |
+| [Migration notes](MIGRATION.md) | Every moved, renamed or removed file, and why |
+| [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) | Project housekeeping |
+
+## Project structure
+
+```
+letCodePOM/
+├── docker/docker-compose-grid.yml        Selenium Grid 4: hub, Chrome and Firefox nodes
+├── src/main/java/org/letcode/
+│   ├── config/        Config (settings), PracticePage (page catalogue), LocalPracticeServer
+│   ├── driver/        DriverFactory (builds browsers), DriverManager (one per thread)
+│   ├── pages/         BasePage, LoginPage, DashBoardPage, StudentRegistrationPage
+│   │   └── practice/  one page object per letcode.in practice page
+│   ├── seleniumBase/  the course's wrapper-method framework (SeleniumAPI, SeleniumBase, LetCodeBase)
+│   ├── report/        ExtentReports manager and the screenshot-on-failure listener
+│   ├── retry/         RetryAnalyzer and the transformer that applies it
+│   └── support/       Html5DragAndDrop
+├── src/main/java/utils/           Excel and report helpers
+├── src/test/java/
+│   ├── org/letcode/learning/      modules 2 to 12 (m02_buttons ... m12_shadow_dom)
+│   ├── org/letcode/test/          TC001Login (data-driven), TC002Login (page objects)
+│   ├── assessment/                module 1 and the course's assessment exercises
+│   └── testCases/, utils/         demoqa registration, Excel and report demos
+└── src/test/resources/
+    ├── practice-site/   local copies of the practice pages, served over http://localhost
+    ├── testdata/        Excel files for the data-driven tests
+    ├── suites/          TestNG suite XML files
+    └── i18n/            property files for the language example
+```
+
+## Quick start
+
+You need **JDK 25** and **Chrome**, Firefox or Edge. Maven is not needed: the wrapper (`mvnw`) downloads it.
+
+```bash
+./mvnw verify                    # every test, against the local practice pages (no internet)
+./mvnw verify -Plive             # the same tests against the real demo websites
+./mvnw verify -Dbrowser=firefox  # another browser (chrome | firefox | edge)
+./mvnw verify -Dheadless=true    # no browser window (CI does this by itself)
+./mvnw verify -Dtest.groups=unit # only the tests that need no browser
+```
+
+On Windows use `mvnw.cmd` instead of `./mvnw`.
+
+Reports after a run:
+
+| Report | Where |
+| --- | --- |
+| Extent report (with a screenshot for each failure) | `target/extent-report/index.html` |
+| Allure results (build the HTML with `npx allure generate`) | `target/allure-results/` |
+| Surefire XML and text results | `target/surefire-reports/` |
+| Log file | `target/logs/test-run.log` |
+| Student registration results (PASS or FAIL per row) | `target/test-results/StudentData-results.xlsx` |
+
+### Running a TestNG suite XML file
+
+Surefire 3.6 and later runs TestNG on the JUnit Platform, which selects tests by class and group
+instead of by suite file. The suite files in `src/test/resources/suites` still work from the IDE
+(right-click > Run) and through the TestNG launcher:
+
+```bash
+./mvnw test-compile exec:exec                      # regression.xml
+./mvnw test-compile exec:exec -Dsuite=testng_Main  # login page-object tests
+./mvnw test-compile exec:exec -Dsuite=live -Denv=live
+```
+
+## Settings
+
+Every setting is in `src/main/resources/config.properties`, and each one can be overridden
+by a `-D` system property or an environment variable (`grid.url` is read from `GRID_URL`). Real
+secrets belong in environment variables or your CI's secret store, never in a committed file.
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `env` | `local` | `local` = practice pages inside the repo, `live` = real websites |
+| `browser` | `chrome` | `chrome`, `firefox` or `edge` |
+| `headless` | `false` | `true` hides the browser; always on when the `CI` variable is set |
+| `grid.url` | empty | a Selenium Grid address, for example `http://localhost:4444` |
+| `timeout.explicit` | `10` | seconds an explicit wait waits |
+| `retry.count` | `0` | extra attempts for a failed test (the live run uses `1`) |
+| `parallel` / `threads` | `classes` / `3` | Maven properties: `-Dparallel=methods -Dthreads=4`, or `-Dparallel=none` |
+| `practice.bind.address` / `practice.url.host` | `127.0.0.1` / `localhost` | where the local practice pages are served; see Selenium Grid |
+
+## Practice sites
+
+| Example | Live site | Local copy |
+| --- | --- | --- |
+| Edit fields (basics) | [letcode.in/edit](https://letcode.in/edit) | `practice-site/edit.html` |
+| Login page objects | [the-internet.herokuapp.com/login](https://the-internet.herokuapp.com/login) | `practice-site/login.html` |
+| Data-driven form | [demoqa.com practice form](https://demoqa.com/automation-practice-form) | `practice-site/student-form.html` |
+| Attributes and CSS | none | `practice-site/css-properties.html` |
+| Learning modules 2 to 12 | [letcode.in workspace](https://letcode.in/test) | `practice-site/<page>.html` |
+
+The local copies keep the element ids and behaviour of the real pages, so one page object works
+against both, and the default build never depends on someone else's website being up. A tiny web
+server built into the JDK serves them on `http://localhost` (a free port) the first time a test
+asks for a page, so downloads, frames and windows behave as they do on a real site.
+
+## Learning modules
+
+Each module is a test class in `src/test/java/org/letcode/learning`, with its page
+object in `src/main/java/org/letcode/pages/practice`. Run one module with
+`./mvnw verify -Dtest=ButtonsTest`, or all of them in order with
+`./mvnw test-compile exec:exec -Dsuite=learning`.
+
+| # | Module | What it teaches |
+| --- | --- | --- |
+| 1 | `assessment.EditFieldTest` | Locators, sendKeys, clear, getDomProperty, isEnabled |
+| 2 | `m02_buttons` | Navigation commands, getLocation, getSize, getCssValue, Actions click-and-hold |
+| 3 | `m03_dropdowns` | Select by text, index and value; multiple selection |
+| 4 | `m04_radio_and_checkbox` | isSelected, isEnabled, and finding a real bug |
+| 5 | `m05_alerts` | switchTo().alert(): accept, dismiss, prompt; HTML modals |
+| 6 | `m06_waits` | WebDriverWait and FluentWait instead of Thread.sleep |
+| 7 | `m07_frames` | switchTo().frame, parentFrame, defaultContent, nested frames |
+| 8 | `m08_windows` | Window handles, switching, close versus quit |
+| 9 | `m09_tables` | Reading cells, summing a column, acting on a row, checking sorting |
+| 10 | `m10_drag_and_drop` | Actions.dragAndDropBy, and HTML5 drag and drop through JavaScript |
+| 11 | `m11_files` | Upload with sendKeys(path), download to a known folder |
+| 12 | `m12_shadow_dom` | getShadowRoot for open roots; what closed roots mean |
+
+## Running at scale
+
+### Parallel runs
+
+Every test class gets its own browser on its own thread (`DriverManager` keeps one driver per
+thread in a `ThreadLocal`), so the default build runs three classes at once. Change it with
+`-Dparallel=methods|classes|none` and `-Dthreads=N`. The live run uses one browser at a time,
+to be kind to the shared demo sites.
+
+### Retry
+
+`RetryTransformer` gives every test `RetryAnalyzer`, which retries a failed test up to
+`retry.count` times. The default is 0, because a retry hides a flaky test instead of fixing it.
+The live run sets 1, because public sites go slow or down now and then. Every retry is logged and
+shows in the reports as a skipped first attempt.
+
+### Allure report
+
+Each run writes Allure results to `target/allure-results`, with the screenshot and page HTML
+attached to every failed browser test. Build the report with the Allure 3 command line (Node.js):
+
+```
+npx allure generate target/allure-results -o target/allure-report
+npx allure open target/allure-report
+```
+
+CI publishes it as the `allure-report` artifact. The ExtentReports HTML in `target/extent-report`
+is still written too.
+
+### Selenium Grid in Docker
+
+```
+docker compose -f docker/docker-compose-grid.yml up -d
+./mvnw verify -Dtest.groups=ui -Dgrid.url=http://localhost:4444 -Dpractice.bind.address=0.0.0.0 -Dpractice.url.host=host.docker.internal
+docker compose -f docker/docker-compose-grid.yml down
+```
+
+Add `-Dbrowser=firefox` for the Firefox node. The Grid console is at http://localhost:4444, and
+http://localhost:7900 shows the Chrome node's screen while tests run. The two `practice.*`
+settings are needed because a browser inside a container sees its own `localhost`, not yours.
+Uploads work through `LocalFileDetector`, and downloads through Grid's managed downloads. The
+`Selenium Grid` workflow runs every browser test this way in Chrome and Firefox.
+
+## What changed in 2026
+
+See [MIGRATION.md](MIGRATION.md) for every moved, renamed or removed file and the reason for each.
+
+## Credits and licence
+
+MIT licence, see [LICENSE](LICENSE). The wrapper-method design (`SeleniumAPI` and `SeleniumBase`)
+and the original exercises follow the LetCode with Koushik Selenium course by Koushik Chatterjee.
+The practice pages are simplified local copies for offline testing; the real pages belong to
+letcode.in, the-internet (Elemental Selenium and Sauce Labs) and demoqa.com (ToolsQA).

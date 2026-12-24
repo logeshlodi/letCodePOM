@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- Local practice copy of https://letcode.in/table (letcode.in source: MIT, Koushik Chatterjee). Same tables, ids, data and sorting. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>WebTable | LetCode practice copy</title><link rel="stylesheet" href="practice.css"></head>
+<body>
+<h2 id="shopping-title">Shopping List</h2>
+<p>~ Add all the prices and check if the total is correct</p>
+<table id="shopping" name="listtable">
+  <thead><tr><th>Items</th><th>Price</th></tr></thead>
+  <tbody><tr><td>Chocolate</td><td>150</td></tr><tr><td>Apple</td><td>180</td></tr><tr><td>Eggs</td><td>48</td></tr><tr><td>Corn</td><td>480</td></tr></tbody>
+  <tfoot><tr><td>Total</td><td>858</td></tr></tfoot>
+</table>
+
+<h2>Let's handle it</h2>
+<p>~ Mark Raj as present</p>
+<table id="simpletable" name="table">
+  <thead><tr><th>First name</th><th>Last name</th><th>Email address</th><th>Present/Absent</th></tr></thead>
+  <tbody>
+    <tr><td>Koushik</td><td>Chatterjee</td><td>koushik@letcode.in</td><td><input id="first" type="checkbox"></td></tr>
+    <tr><td>Yashwanth</td><td>Raj</td><td>yashwanth@letcode.in</td><td><input id="second" type="checkbox"></td></tr>
+    <tr><td>Iron</td><td>Man</td><td>man@letcode.in</td><td><input id="third" type="checkbox"></td></tr>
+  </tbody>
+</table>
+
+<h2>Sortable Tables</h2>
+<p>~ Check if the sorting is working properly (Click column headers to sort)</p>
+<table class="sortable">
+  <thead><tr><th data-key="0">Dessert (100g)</th><th data-key="1">Calories</th><th data-key="2">Fat (g)</th><th data-key="3">Carbs (g)</th><th data-key="4">Protein (g)</th><th data-key="5">Cholesterol(mg)</th></tr></thead>
+  <tbody>
+    <tr><td>Frozen yogurt</td><td>159</td><td>6</td><td>24</td><td>4</td><td>70</td></tr>
+    <tr><td>Ice cream</td><td>237</td><td>9</td><td>37</td><td>4</td><td>40</td></tr>
+    <tr><td>Eclair</td><td>262</td><td>16</td><td>24</td><td>6</td><td>80</td></tr>
+    <tr><td>Cupcake</td><td>305</td><td>4</td><td>67</td><td>4</td><td>50</td></tr>
+    <tr><td>Gingerbread</td><td>356</td><td>16</td><td>49</td><td>4</td><td>60</td></tr>
+  </tbody>
+</table>
+<script>
+  // Same rule as the real page: first click sorts ascending, a second click on the same column descending.
+  var table = document.querySelector('table.sortable'), last = null, asc = true;
+  table.querySelectorAll('th').forEach(function (th) {
+    th.onclick = function () {
+      var key = +th.dataset.key;
+      asc = last === key ? !asc : true; last = key;
+      var rows = Array.from(table.tBodies[0].rows);
+      rows.sort(function (a, b) {
+        var x = a.cells[key].textContent, y = b.cells[key].textContent;
+        if (key > 0) { x = +x; y = +y; }
+        return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1);
+      });
+      rows.forEach(function (r) { table.tBodies[0].appendChild(r); });
+    };
+  });
+</script>
+</body>
+</html>

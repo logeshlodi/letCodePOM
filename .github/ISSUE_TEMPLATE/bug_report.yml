@@ -1,0 +1,26 @@
+name: Bug report
+description: A test fails, does not compile, or the docs are wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command you ran and the failing test or file.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Java 25, Chrome 143, Windows 11, local or live or Grid"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output
+      description: Relevant lines from the console or target/surefire-reports. Remove any passwords or tokens.
+      render: text

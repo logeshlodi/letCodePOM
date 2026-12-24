@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- Local practice copy of https://letcode.in/window (letcode.in source: MIT, Koushik Chatterjee). Opens one, then two, new windows. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Windows | LetCode practice copy</title><link rel="stylesheet" href="practice.css"></head>
+<body>
+<h1>Window</h1>
+<div class="row"><label>Goto Home</label><button id="home">Open Home Page</button></div>
+<div class="row"><label>Open multiple windows</label><button id="multi">Multiple windows</button></div>
+<script>
+  var features = 'menubar=yes,location=yes,resizable=yes,scrollbars=yes,status=yes';
+  document.getElementById('home').onclick = function () { window.open('workspace.html', 'test-site', features); };
+  document.getElementById('multi').onclick = function () {
+    window.open('alert.html', 'alert', features);
+    window.open('dropdowns.html', 'dropdowns', features);
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+name: Live demo sites
+
+# Runs the "live" TestNG group against the real websites: letcode.in, the-internet.herokuapp.com
+# and demoqa.com. Public demo sites go down and change without notice, so this workflow is
+# informational: it never blocks a pull request, it tells you when a site or a locator changed.
+
+on:
+  pull_request:
+    branches: [master, main]
+  schedule:
+    - cron: "30 3 * * 1" # Mondays 03:30 UTC (09:00 in India)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  SE_AVOID_STATS: "true"
+
+jobs:
+  live:
+    name: Live sites (Java 25, ubuntu-latest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Temurin Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Run the tests against the live sites
+        run: ./mvnw --batch-mode --no-transfer-progress verify -Plive
+
+      - name: Publish test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: live-test-reports
+          path: |
+            target/surefire-reports/
+            target/extent-report/
+            target/logs/
+            target/failures/
+          if-no-files-found: warn
+          retention-days: 14

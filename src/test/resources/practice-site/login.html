@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  Local practice copy of https://the-internet.herokuapp.com/login.
+  The element ids and messages match the real page, so LoginPage works against both.
+  Demo login (also printed on the page): tomsmith / SuperSecretPassword!
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet (local practice copy)</title>
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+<div id="flash-messages"></div>
+<div class="example">
+  <h2>Login Page</h2>
+  <h4 class="subheader">Enter <em>tomsmith</em> for the username and <em>SuperSecretPassword!</em> for the password.</h4>
+  <form id="login" name="login" action="secure.html" method="get">
+    <div class="row">
+      <label for="username">Username</label>
+      <input type="text" name="username" id="username">
+    </div>
+    <div class="row">
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password">
+    </div>
+    <button class="radius" type="submit"><i class="fa fa-sign-in"></i> Login</button>
+  </form>
+</div>
+<script>
+  function flash(kind, message) {
+    document.getElementById('flash-messages').innerHTML =
+      '<div class="flash ' + kind + '" id="flash">' + message + '<a href="#" class="close">×</a></div>';
+  }
+  if (new URLSearchParams(location.search).has('loggedOut')) {
+    flash('success', 'You logged out of the secure area!');
+  }
+  document.getElementById('login').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var user = document.getElementById('username').value;
+    var pass = document.getElementById('password').value;
+    if (user !== 'tomsmith') {
+      flash('error', 'Your username is invalid!');
+    } else if (pass !== 'SuperSecretPassword!') {
+      flash('error', 'Your password is invalid!');
+    } else {
+      // A short delay, like a real server round trip, so tests must wait properly.
+      setTimeout(function () { location.href = 'secure.html'; }, 300);
+    }
+  });
+</script>
+</body>
+</html>
