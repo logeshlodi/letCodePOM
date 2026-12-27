@@ -10,7 +10,7 @@
         </File>
     </Appenders>
     <Loggers>
-        <Logger name="org.letcode" level="debug" additivity="false">
+        <Logger name="io.github.logeshlodi.letcode" level="debug" additivity="false">
             <AppenderRef ref="Console" level="info"/>
             <AppenderRef ref="File"/>
         </Logger>

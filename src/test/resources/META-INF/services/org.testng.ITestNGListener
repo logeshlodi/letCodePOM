@@ -1,2 +1,2 @@
-org.letcode.report.ExtentTestListener
-org.letcode.retry.RetryTransformer
+io.github.logeshlodi.letcode.report.ExtentTestListener
+io.github.logeshlodi.letcode.retry.RetryTransformer

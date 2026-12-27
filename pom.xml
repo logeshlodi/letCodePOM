@@ -5,8 +5,8 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.letcode</groupId>
-    <artifactId>letcode-pom</artifactId>
+    <groupId>io.github.logeshlodi</groupId>
+    <artifactId>project-pom-letcode</artifactId>
     <version>2.0.0-SNAPSHOT</version>
     <name>letCodePOM</name>
     <description>A learning and interview-preparation project for Selenium WebDriver with Java, TestNG and the Page Object Model.</description>
@@ -46,7 +46,7 @@
         <parallel>classes</parallel>
         <threads>3</threads>
         <!-- Suite XML run by the TestNG launcher (see the exec plugin below):
-             ./mvnw test-compile exec:exec -Dsuite=testng_Main -->
+             ./mvnw test-compile exec:exec -Dsuite=login -->
         <suite>regression</suite>
         <env>local</env>
     </properties>
@@ -211,9 +211,6 @@
                 <configuration>
                     <includes>
                         <include>**/*Test.java</include>
-                        <!-- The original class names are kept so the learning history still lines up. -->
-                        <include>**/TC0*Login.java</include>
-                        <include>**/assessment/Login.java</include>
                     </includes>
                     <groups>${test.groups}</groups>
                     <properties>
@@ -228,7 +225,7 @@
             <!--
                 TestNG launcher for the suite XML files, which the JUnit Platform cannot read:
                   ./mvnw test-compile exec:exec                     (regression.xml)
-                  ./mvnw test-compile exec:exec -Dsuite=testng_Main (any file in src/test/resources/suites)
+                  ./mvnw test-compile exec:exec -Dsuite=login (any file in src/test/resources/suites)
                 TestNG exits with a non-zero code when a test fails, so the build fails too.
             -->
             <plugin>

@@ -15,12 +15,12 @@ modernized in 2026.
 
 | Read this | For |
 | --- | --- |
-| [Learning roadmap](docs/LEARNING-ROADMAP.md) | The 17 modules in order, each with an exercise and a "done when" check |
-| [Interview preparation](docs/INTERVIEW-PREP.md) | Questions per module at three levels, scenarios, mistakes and trade-offs |
-| [Enterprise perspective](docs/ENTERPRISE-PERSPECTIVE.md) | How each topic shows up in a company framework |
-| [Execution and set-up](docs/EXECUTION-AND-SETUP.md) | Every command, how a run flows, IntelliJ and Eclipse, troubleshooting |
-| [Modernization report](docs/MODERNIZATION-REPORT.md) | Scores, validation results, file-by-file review, dependency and risk reports |
-| [Migration notes](MIGRATION.md) | Every moved, renamed or removed file, and why |
+| [Learning roadmap](docs/learning-roadmap.md) | The 17 modules in order, each with an exercise and a "done when" check |
+| [Interview preparation](docs/interview-prep.md) | Questions per module at three levels, scenarios, mistakes and trade-offs |
+| [Enterprise perspective](docs/enterprise-notes.md) | How each topic shows up in a company framework |
+| [Execution and set-up](docs/setup-and-troubleshooting.md) | Every command, how a run flows, IntelliJ and Eclipse, troubleshooting |
+| [Modernization report](docs/modernization-report.md) | Scores, validation results, file-by-file review, dependency and risk reports |
+| [Migration notes](docs/migration-notes.md) | Every moved, renamed or removed file, and why |
 | [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) | Project housekeeping |
 
 ## Project structure
@@ -28,21 +28,21 @@ modernized in 2026.
 ```
 letCodePOM/
 ├── docker/docker-compose-grid.yml        Selenium Grid 4: hub, Chrome and Firefox nodes
-├── src/main/java/org/letcode/
+├── src/main/java/io/github/logeshlodi/letcode/
 │   ├── config/        Config (settings), PracticePage (page catalogue), LocalPracticeServer
 │   ├── driver/        DriverFactory (builds browsers), DriverManager (one per thread)
-│   ├── pages/         BasePage, LoginPage, DashBoardPage, StudentRegistrationPage
+│   ├── pages/         BasePage, LoginPage, DashboardPage, StudentRegistrationPage
 │   │   └── practice/  one page object per letcode.in practice page
-│   ├── seleniumBase/  the course's wrapper-method framework (SeleniumAPI, SeleniumBase, LetCodeBase)
+│   ├── base/          the course's wrapper-method framework (SeleniumAPI, SeleniumBase, LetCodeBase)
 │   ├── report/        ExtentReports manager and the screenshot-on-failure listener
 │   ├── retry/         RetryAnalyzer and the transformer that applies it
-│   └── support/       Html5DragAndDrop
-├── src/main/java/utils/           Excel and report helpers
-├── src/test/java/
-│   ├── org/letcode/learning/      modules 2 to 12 (m02_buttons ... m12_shadow_dom)
-│   ├── org/letcode/test/          TC001Login (data-driven), TC002Login (page objects)
-│   ├── assessment/                module 1 and the course's assessment exercises
-│   └── testCases/, utils/         demoqa registration, Excel and report demos
+│   ├── support/       Html5DragAndDrop
+│   └── utils/         Excel and report helpers (ExcelUtils, ExcelDataReader, ManualReportBase)
+├── src/test/java/io/github/logeshlodi/letcode/
+│   ├── learning/      modules 2 to 12 (lesson02_buttons ... lesson12_shadow_dom)
+│   ├── tests/         LoginDataDrivenTest (data-driven), LoginLogoutTest (page objects), RegisterStudentTest (demoqa)
+│   ├── assessment/    module 1 and the course's assessment exercises
+│   └── utils/         Excel and report demos
 └── src/test/resources/
     ├── practice-site/   local copies of the practice pages, served over http://localhost
     ├── testdata/        Excel files for the data-driven tests
@@ -72,7 +72,7 @@ Reports after a run:
 | Allure results (build the HTML with `npx allure generate`) | `target/allure-results/` |
 | Surefire XML and text results | `target/surefire-reports/` |
 | Log file | `target/logs/test-run.log` |
-| Student registration results (PASS or FAIL per row) | `target/test-results/StudentData-results.xlsx` |
+| Student registration results (PASS or FAIL per row) | `target/test-results/student-data-results.xlsx` |
 
 ### Running a TestNG suite XML file
 
@@ -82,7 +82,7 @@ instead of by suite file. The suite files in `src/test/resources/suites` still w
 
 ```bash
 ./mvnw test-compile exec:exec                      # regression.xml
-./mvnw test-compile exec:exec -Dsuite=testng_Main  # login page-object tests
+./mvnw test-compile exec:exec -Dsuite=login  # login page-object tests
 ./mvnw test-compile exec:exec -Dsuite=live -Denv=live
 ```
 
@@ -120,25 +120,25 @@ asks for a page, so downloads, frames and windows behave as they do on a real si
 
 ## Learning modules
 
-Each module is a test class in `src/test/java/org/letcode/learning`, with its page
-object in `src/main/java/org/letcode/pages/practice`. Run one module with
+Each module is a test class in `src/test/java/io/github/logeshlodi/letcode/learning`, with its page
+object in `src/main/java/io/github/logeshlodi/letcode/pages/practice`. Run one module with
 `./mvnw verify -Dtest=ButtonsTest`, or all of them in order with
 `./mvnw test-compile exec:exec -Dsuite=learning`.
 
 | # | Module | What it teaches |
 | --- | --- | --- |
 | 1 | `assessment.EditFieldTest` | Locators, sendKeys, clear, getDomProperty, isEnabled |
-| 2 | `m02_buttons` | Navigation commands, getLocation, getSize, getCssValue, Actions click-and-hold |
-| 3 | `m03_dropdowns` | Select by text, index and value; multiple selection |
-| 4 | `m04_radio_and_checkbox` | isSelected, isEnabled, and finding a real bug |
-| 5 | `m05_alerts` | switchTo().alert(): accept, dismiss, prompt; HTML modals |
-| 6 | `m06_waits` | WebDriverWait and FluentWait instead of Thread.sleep |
-| 7 | `m07_frames` | switchTo().frame, parentFrame, defaultContent, nested frames |
-| 8 | `m08_windows` | Window handles, switching, close versus quit |
-| 9 | `m09_tables` | Reading cells, summing a column, acting on a row, checking sorting |
-| 10 | `m10_drag_and_drop` | Actions.dragAndDropBy, and HTML5 drag and drop through JavaScript |
-| 11 | `m11_files` | Upload with sendKeys(path), download to a known folder |
-| 12 | `m12_shadow_dom` | getShadowRoot for open roots; what closed roots mean |
+| 2 | `lesson02_buttons` | Navigation commands, getLocation, getSize, getCssValue, Actions click-and-hold |
+| 3 | `lesson03_dropdowns` | Select by text, index and value; multiple selection |
+| 4 | `lesson04_radio_and_checkbox` | isSelected, isEnabled, and finding a real bug |
+| 5 | `lesson05_alerts` | switchTo().alert(): accept, dismiss, prompt; HTML modals |
+| 6 | `lesson06_waits` | WebDriverWait and FluentWait instead of Thread.sleep |
+| 7 | `lesson07_frames` | switchTo().frame, parentFrame, defaultContent, nested frames |
+| 8 | `lesson08_windows` | Window handles, switching, close versus quit |
+| 9 | `lesson09_tables` | Reading cells, summing a column, acting on a row, checking sorting |
+| 10 | `lesson10_drag_and_drop` | Actions.dragAndDropBy, and HTML5 drag and drop through JavaScript |
+| 11 | `lesson11_files` | Upload with sendKeys(path), download to a known folder |
+| 12 | `lesson12_shadow_dom` | getShadowRoot for open roots; what closed roots mean |
 
 ## Running at scale
 
@@ -185,7 +185,7 @@ Uploads work through `LocalFileDetector`, and downloads through Grid's managed d
 
 ## What changed in 2026
 
-See [MIGRATION.md](MIGRATION.md) for every moved, renamed or removed file and the reason for each.
+See [docs/migration-notes.md](docs/migration-notes.md) for every moved, renamed or removed file and the reason for each.
 
 ## Credits and licence
 
