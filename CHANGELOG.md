@@ -2,6 +2,16 @@
 
 All notable changes to this learning project. Dates are in YYYY-MM-DD.
 
+## Unreleased
+
+### Changed
+- Renamed packages, classes, variables, suites, test data and docs to the naming convention shared by
+  all the learning repos: base package `io.github.logeshlodi.letcode` (was `org.letcode` plus loose
+  `utils`, `assessment` and `testCases`), `seleniumBase` to `base`, `mNN_topic` lessons to
+  `lessonNN_topic`, every test class ending in `Test`, kebab-case docs (`MIGRATION.md` is now
+  `docs/migration-notes.md`), and Maven coordinates `io.github.logeshlodi:project-pom-letcode`.
+  Behaviour and the set of tests CI runs are unchanged. See `docs/migration-notes.md`.
+
 ## Every example runs on a live site (December 2026)
 
 - `assessment/CssPropertiesTest` was the one browser test with no live page, so the live run never
