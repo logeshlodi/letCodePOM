@@ -60,7 +60,8 @@ public class ConfigTest {
         assertThat(PracticePage.LOGIN.url(false)).startsWith("http://" + Config.get("practice.url.host", "localhost") + ":").endsWith("/login.html");
         assertThat(PracticePage.LOGIN.url(true)).isEqualTo("https://the-internet.herokuapp.com/login");
         assertThat(PracticePage.BUTTONS.url(true)).isEqualTo("https://letcode.in/button");
-        assertThat(PracticePage.CSS_PROPERTIES.url(true)).as("local-only page stays local").startsWith("http://" + Config.get("practice.url.host", "localhost") + ":");
+        assertThat(PracticePage.CSS_PROPERTIES.url(true)).isEqualTo("https://www.saucedemo.com/");
+        assertThat(PracticePage.CHECKBOX_PROPERTIES.url(true)).isEqualTo("https://www.selenium.dev/selenium/web/formPage.html");
     }
 
     @Test(groups = "unit", description = "The local practice server serves every page and file")

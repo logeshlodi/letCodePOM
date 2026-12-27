@@ -1,8 +1,8 @@
 name: Live demo sites
 
-# Runs the "live" TestNG group against the real websites: letcode.in, the-internet.herokuapp.com
-# and demoqa.com. Public demo sites go down and change without notice, so this workflow is
-# informational: it never blocks a pull request, it tells you when a site or a locator changed.
+# Runs the "live" TestNG group against the real websites: letcode.in, the-internet.herokuapp.com,
+# demoqa.com, www.saucedemo.com and www.selenium.dev. Public demo sites go down and change without
+# notice, so this workflow is informational: it never blocks a pull request, it tells you when a site or a locator changed.
 
 on:
   pull_request:

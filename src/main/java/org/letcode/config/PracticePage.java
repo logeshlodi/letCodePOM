@@ -17,8 +17,13 @@ public enum PracticePage {
     LOGIN("login.html", Live.config("live.login.url")),
     EDIT("edit.html", Live.config("live.edit.url")),
     STUDENT_FORM("student-form.html", Live.config("live.studentForm.url")),
-    /** Local only: a page made to show getDomAttribute, getDomProperty and getCssValue. */
-    CSS_PROPERTIES("css-properties.html", Live.NONE),
+    /**
+     * The saucedemo.com login button, for getDomAttribute, getText and getCssValue. Was local only;
+     * it now has its live page again, the one the original Transform.java used.
+     */
+    CSS_PROPERTIES("css-properties.html", Live.config("live.cssProperties.url")),
+    /** Checkboxes on Selenium's own test page, for getDomAttribute versus getDomProperty. */
+    CHECKBOX_PROPERTIES("checkbox-properties.html", Live.config("live.checkboxProperties.url")),
 
     // letcode.in practice workspace, in learning order
     BUTTONS("button.html", Live.letcode("button")),

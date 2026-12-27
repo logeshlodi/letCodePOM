@@ -1,17 +1,24 @@
 <!DOCTYPE html>
-<!-- Local-only practice page for getDomAttribute, getDomProperty and getCssValue. -->
+<!--
+  Local copy of the login button on www.saucedemo.com (the page the original Transform.java used),
+  for getDomAttribute, getText and getCssValue. Same id, data-test, value and cursor style as the
+  live button. Live: -Denv=live opens https://www.saucedemo.com/ instead.
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Attributes, properties and CSS</title>
+  <title>Swag Labs</title>
   <link rel="stylesheet" href="practice.css">
   <style>
-    .submit-button { text-transform: uppercase; }
+    .submit-button { cursor: pointer; background-color: #3ddc91; border: 4px solid #3ddc91; border-radius: 4px; }
   </style>
 </head>
 <body>
-<h1>Attributes, properties and CSS</h1>
-<input type="submit" class="submit-button" id="login-button" data-test="login-button" value="Login">
-<label><input type="checkbox" id="agree"> I agree</label>
+<div class="login_logo">Swag Labs</div>
+<form aria-label="Login">
+  <input class="form_input" placeholder="Username" data-test="username" id="user-name" type="text" name="user-name">
+  <input class="form_input" placeholder="Password" data-test="password" id="password" type="password" name="password">
+  <input class="submit-button btn_action" data-test="login-button" id="login-button" type="submit" value="Login" name="login-button">
+</form>
 </body>
 </html>
