@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!--
+  Local copy of the checkboxes on Selenium's own test page, www.selenium.dev/selenium/web/formPage.html,
+  for getDomAttribute versus getDomProperty. Plain HTML with no script, like the live page, so clicking
+  changes the live "checked" property and leaves the "checked" attribute as written in the HTML.
+  Live: -Denv=live opens the selenium.dev page instead.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>We Leave From Here</title>
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+<form method="get" action="#" name="optional">
+  Here's a checkbox:
+  <input type="checkbox" id="checky" name="checky" value="furrfu">
+  <input type="checkbox" id="checkedchecky" name="checkedchecky" checked="checked">
+  <input type="checkbox" id="disabledchecky" disabled="disabled" name="disabledchecky">
+</form>
+</body>
+</html>

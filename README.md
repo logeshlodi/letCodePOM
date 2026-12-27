@@ -110,7 +110,7 @@ secrets belong in environment variables or your CI's secret store, never in a co
 | Edit fields (basics) | [letcode.in/edit](https://letcode.in/edit) | `practice-site/edit.html` |
 | Login page objects | [the-internet.herokuapp.com/login](https://the-internet.herokuapp.com/login) | `practice-site/login.html` |
 | Data-driven form | [demoqa.com practice form](https://demoqa.com/automation-practice-form) | `practice-site/student-form.html` |
-| Attributes and CSS | none | `practice-site/css-properties.html` |
+| Attributes and CSS | [saucedemo.com login button](https://www.saucedemo.com/) and the checkboxes on [Selenium's formPage](https://www.selenium.dev/selenium/web/formPage.html) | `practice-site/css-properties.html`, `practice-site/checkbox-properties.html` |
 | Learning modules 2 to 12 | [letcode.in workspace](https://letcode.in/test) | `practice-site/<page>.html` |
 
 The local copies keep the element ids and behaviour of the real pages, so one page object works
@@ -192,4 +192,5 @@ See [MIGRATION.md](MIGRATION.md) for every moved, renamed or removed file and th
 MIT licence, see [LICENSE](LICENSE). The wrapper-method design (`SeleniumAPI` and `SeleniumBase`)
 and the original exercises follow the LetCode with Koushik Selenium course by Koushik Chatterjee.
 The practice pages are simplified local copies for offline testing; the real pages belong to
-letcode.in, the-internet (Elemental Selenium and Sauce Labs) and demoqa.com (ToolsQA).
+letcode.in, the-internet (Elemental Selenium and Sauce Labs), demoqa.com (ToolsQA), saucedemo.com
+(Sauce Labs) and the Selenium project's test pages (selenium.dev, Apache 2.0).

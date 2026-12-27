@@ -29,7 +29,7 @@ What changed when the 2021–2024 project was modernized, and why. Paths are rel
 | `data/TC001.xlsx`, `src/test/java/testData/TestData.xlsx` | `src/test/resources/testdata/TC001.xlsx`, `StudentData.xlsx` | Test data is a resource, read from the classpath on any OS |
 | `letcodeEng.properties`, `letcodeFrench.properties` | `src/test/resources/i18n/letcode.properties`, `letcode_fr.properties` | Standard `ResourceBundle` names, so Java picks the language file itself |
 | `testng_Main.xml`, `testng_Test.xml` | `src/test/resources/suites/` (plus `regression.xml`, `live.xml`) | All suite files in one place |
-| `assessment/Transform.java` | `assessment/CssPropertiesTest.java` | Now a real test with assertions, on a local page |
+| `assessment/Transform.java` | `assessment/CssPropertiesTest.java` | Now a real test with assertions, on saucedemo.com and Selenium's formPage (local copies for the offline build) |
 | `assessment/ReadProperties.java` | `assessment/ReadPropertiesTest.java` | Now a data-driven test over three languages |
 
 ## Files removed

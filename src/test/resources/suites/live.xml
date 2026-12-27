@@ -3,13 +3,14 @@
 <!--
   ./mvnw verify -Plive (TestNG group "live"), or ./mvnw test-compile exec:exec -Dsuite=live -Denv=live :
   the same tests against the real demo websites
-  (letcode.in, the-internet.herokuapp.com and demoqa.com). Needs internet.
+  (letcode.in, the-internet.herokuapp.com, demoqa.com, saucedemo.com and selenium.dev). Needs internet.
   Run sequentially: shared public sites are kinder to one browser at a time.
 -->
 <suite name="letCodePOM live" verbose="1">
   <test name="Live demo sites">
     <classes>
       <class name="assessment.EditFieldTest"/>
+      <class name="assessment.CssPropertiesTest"/>
       <class name="assessment.Login"/>
       <class name="org.letcode.test.TC001Login"/>
       <class name="org.letcode.test.TC002Login"/>

@@ -2,6 +2,14 @@
 
 All notable changes to this learning project. Dates are in YYYY-MM-DD.
 
+## Every example runs on a live site (December 2026)
+
+- `assessment/CssPropertiesTest` was the one browser test with no live page, so the live run never
+  checked it. It now runs in the "live" group on the saucedemo.com login button (the page the
+  original `Transform.java` used; the CSS check reads `cursor`, as saucedemo no longer sets
+  `text-transform`) and on the checkboxes of Selenium's own `formPage.html`. Both pages are
+  mirrored locally for the offline build.
+
 ## Project folder flattened (December 2026)
 
 - The project files moved from the `letCodePOM/` subfolder to the repository root, so a clone opens
