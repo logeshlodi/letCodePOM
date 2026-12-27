@@ -2,7 +2,7 @@
 
 Work through the stages in order. Each module has a runnable class, something to learn, a small
 exercise and a "done when" check. Run one module with
-`./mvnw verify -Dtest=<ClassName>` from the `letCodePOM` folder.
+`./mvnw verify -Dtest=<ClassName>` from the `project-pom-letcode` folder.
 
 A habit for every module: run it, then break one expectation on purpose and read the failure. Knowing
 what a failure looks like is half of debugging UI tests.
@@ -12,7 +12,7 @@ shows up in company projects is in [enterprise-notes.md](enterprise-notes.md).
 
 ## Stage 0: Set-up
 
-- Install JDK 25 and Google Chrome, clone the repo, run `./mvnw verify` in `letCodePOM`
+- Install JDK 25 and Google Chrome, clone the repo, run `./mvnw verify` in `project-pom-letcode`
   (see [setup-and-troubleshooting.md](setup-and-troubleshooting.md) for IntelliJ and Eclipse).
 - **Done when:** the build ends with `Tests run: 63, Failures: 0` (one skip is the deliberate retry demo).
 

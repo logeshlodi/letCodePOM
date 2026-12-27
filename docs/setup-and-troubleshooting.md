@@ -12,7 +12,7 @@
 
 ## Commands
 
-All commands run in the `letCodePOM` folder. On Windows use `mvnw.cmd` instead of `./mvnw`.
+All commands run in the `project-pom-letcode` folder. On Windows use `mvnw.cmd` instead of `./mvnw`.
 
 | What | Command |
 | --- | --- |
@@ -54,7 +54,7 @@ flowchart LR
 
 ## IntelliJ IDEA
 
-1. **File > Open**, choose the `letCodePOM` folder (the one with `pom.xml`), and open it as a Maven project.
+1. **File > Open**, choose the `project-pom-letcode` folder (the one with `pom.xml`), and open it as a Maven project.
 2. **File > Project Structure > Project**: SDK 25, language level 25.
 3. **Settings > Build, Execution, Deployment > Build Tools > Maven**: choose "Use Maven wrapper".
 4. Run a test class with the green arrow. To run a suite, right-click a file in `src/test/resources/suites` and choose **Run**.
@@ -62,7 +62,7 @@ flowchart LR
 ## Eclipse
 
 1. Install the TestNG plugin from the Eclipse Marketplace.
-2. **File > Import > Maven > Existing Maven Projects**, choose the `letCodePOM` folder.
+2. **File > Import > Maven > Existing Maven Projects**, choose the `project-pom-letcode` folder.
 3. **Project > Properties > Java Build Path**: JRE 25.
 4. Right-click a test class or a suite XML file and choose **Run As > TestNG Test**.
 

@@ -1,8 +1,8 @@
-# letCodePOM
+# project-pom-letcode
 
-[![CI](https://github.com/logeshlodi/letCodePOM/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/letCodePOM/actions/workflows/ci.yml)
-[![Selenium Grid](https://github.com/logeshlodi/letCodePOM/actions/workflows/grid.yml/badge.svg)](https://github.com/logeshlodi/letCodePOM/actions/workflows/grid.yml)
-[![Live demo sites](https://github.com/logeshlodi/letCodePOM/actions/workflows/live-sites.yml/badge.svg)](https://github.com/logeshlodi/letCodePOM/actions/workflows/live-sites.yml)
+[![CI](https://github.com/logeshlodi/project-pom-letcode/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/project-pom-letcode/actions/workflows/ci.yml)
+[![Selenium Grid](https://github.com/logeshlodi/project-pom-letcode/actions/workflows/grid.yml/badge.svg)](https://github.com/logeshlodi/project-pom-letcode/actions/workflows/grid.yml)
+[![Live demo sites](https://github.com/logeshlodi/project-pom-letcode/actions/workflows/live-sites.yml/badge.svg)](https://github.com/logeshlodi/project-pom-letcode/actions/workflows/live-sites.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow)
@@ -26,7 +26,7 @@ modernized in 2026.
 ## Project structure
 
 ```
-letCodePOM/
+project-pom-letcode/
 ├── docker/docker-compose-grid.yml        Selenium Grid 4: hub, Chrome and Firefox nodes
 ├── src/main/java/io/github/logeshlodi/letcode/
 │   ├── config/        Config (settings), PracticePage (page catalogue), LocalPracticeServer

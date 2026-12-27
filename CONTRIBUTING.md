@@ -5,7 +5,7 @@ This is a personal learning repository, but issues and pull requests are welcome
 ## Workflow
 
 1. Create a branch: `git switch -c feature/short-description`.
-2. Make the change and run `./mvnw verify` in the `letCodePOM` folder.
+2. Make the change and run `./mvnw verify` in the `project-pom-letcode` folder.
 3. Open a pull request into `main`; the template lists the checks. CI must pass on Linux and Windows.
 
 ## Adding a learning module
