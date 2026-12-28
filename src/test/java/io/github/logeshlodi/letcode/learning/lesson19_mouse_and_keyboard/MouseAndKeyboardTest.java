@@ -43,7 +43,8 @@ public class MouseAndKeyboardTest extends LetCodeBase {
     public void specialKeys() {
         KeyPressesPage page = new KeyPressesPage(driver()).open();
 
-        assertThat(page.pressInBox(Keys.ENTER).result()).isEqualTo("You entered: ENTER");
+        // Not ENTER here: the box is in a form, so ENTER submits it and the page reloads.
+        assertThat(page.pressInBox(Keys.TAB).result()).isEqualTo("You entered: TAB");
         assertThat(page.pressWithActions(Keys.SPACE).result()).isEqualTo("You entered: SPACE");
     }
 
