@@ -64,9 +64,21 @@ public class ConfigTest {
         assertThat(PracticePage.CHECKBOX_PROPERTIES.url(true)).isEqualTo("https://www.selenium.dev/selenium/web/formPage.html");
     }
 
+    @Test(groups = "unit", description = "A page with no local copy opens its live site in both environments")
+    public void liveOnlyPages() {
+        assertThat(PracticePage.SLIDER.hasLocalCopy()).isFalse();
+        assertThat(PracticePage.SLIDER.url(false)).isEqualTo("https://letcode.in/slider");
+        assertThat(PracticePage.HOVERS.url(false)).isEqualTo("https://the-internet.herokuapp.com/hovers");
+        assertThat(PracticePage.THE_INTERNET_HOME.url(true)).isEqualTo("https://the-internet.herokuapp.com/");
+        assertThat(PracticePage.TOOLTIP.url(true)).isEqualTo("https://jqueryui.com/resources/demos/tooltip/default.html");
+    }
+
     @Test(groups = "unit", description = "The local practice server serves every page and file")
     public void localServerServesPages() throws Exception {
         for (PracticePage page : PracticePage.values()) {
+            if (!page.hasLocalCopy()) {
+                continue; // Dec 2026 controls pages: live site only
+            }
             var connection = (java.net.HttpURLConnection) java.net.URI.create(page.localUrl()).toURL()
                     .openConnection(java.net.Proxy.NO_PROXY);
             assertThat(connection.getResponseCode()).as(page.name()).isEqualTo(200);
