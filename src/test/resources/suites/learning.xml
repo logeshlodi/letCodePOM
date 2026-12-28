@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<!-- The learning modules only, in learning order:  ./mvnw test-compile exec:exec -Dsuite=learning -->
+<!-- The learning modules only, in learning order:  ./mvnw test-compile exec:exec -Dsuite=learning
+     Modules 13 to 22 open live sites (no local copy), so this suite needs internet. -->
 <suite name="Learning modules" preserve-order="true">
   <test name="Learning modules (letcode.in practice pages, in learning order)">
     <classes>
@@ -15,6 +16,16 @@
       <class name="io.github.logeshlodi.letcode.learning.lesson10_drag_and_drop.DragAndDropTest"/>
       <class name="io.github.logeshlodi.letcode.learning.lesson11_files.FilesTest"/>
       <class name="io.github.logeshlodi.letcode.learning.lesson12_shadow_dom.ShadowDomTest"/>
+      <class name="io.github.logeshlodi.letcode.learning.lesson13_find_elements.FindElementsTest"/>
+      <class name="io.github.logeshlodi.letcode.learning.lesson14_sortable_and_selectable.SortableAndSelectableTest"/>
+      <class name="io.github.logeshlodi.letcode.learning.lesson15_slider.SliderTest"/>
+      <class name="io.github.logeshlodi.letcode.learning.lesson16_advanced_table.AdvancedTableTest"/>
+      <class name="io.github.logeshlodi.letcode.learning.lesson17_date_pickers.DatePickersTest"/>
+      <class name="io.github.logeshlodi.letcode.learning.lesson18_forms.FormsTest"/>
+      <class name="io.github.logeshlodi.letcode.learning.lesson19_mouse_and_keyboard.MouseAndKeyboardTest"/>
+      <class name="io.github.logeshlodi.letcode.learning.lesson20_custom_widgets.CustomWidgetsTest"/>
+      <class name="io.github.logeshlodi.letcode.learning.lesson21_dynamic_content.DynamicContentTest"/>
+      <class name="io.github.logeshlodi.letcode.learning.lesson22_browser_features.BrowserFeaturesTest"/>
     </classes>
   </test>
 </suite>

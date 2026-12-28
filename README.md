@@ -39,7 +39,7 @@ project-pom-letcode/
 │   ├── support/       Html5DragAndDrop
 │   └── utils/         Excel and report helpers (ExcelUtils, ExcelDataReader, ManualReportBase)
 ├── src/test/java/io/github/logeshlodi/letcode/
-│   ├── learning/      modules 2 to 12 (lesson02_buttons ... lesson12_shadow_dom)
+│   ├── learning/      modules 2 to 22 (lesson02_buttons ... lesson22_browser_features)
 │   ├── tests/         LoginDataDrivenTest (data-driven), LoginLogoutTest (page objects), RegisterStudentTest (demoqa)
 │   ├── assessment/    module 1 and the course's assessment exercises
 │   └── utils/         Excel and report demos
@@ -112,11 +112,19 @@ secrets belong in environment variables or your CI's secret store, never in a co
 | Data-driven form | [demoqa.com practice form](https://demoqa.com/automation-practice-form) | `practice-site/student-form.html` |
 | Attributes and CSS | [saucedemo.com login button](https://www.saucedemo.com/) and the checkboxes on [Selenium's formPage](https://www.selenium.dev/selenium/web/formPage.html) | `practice-site/css-properties.html`, `practice-site/checkbox-properties.html` |
 | Learning modules 2 to 12 | [letcode.in workspace](https://letcode.in/test) | `practice-site/<page>.html` |
+| Learning modules 13 to 18 (the rest of the workspace) | [letcode.in workspace](https://letcode.in/test): elements, sortable, selectable, slider, advancedtable, calendar, forms | none (live only) |
+| Learning modules 17, 19 to 22 (controls letcode.in has no page for) | [the-internet.herokuapp.com](https://the-internet.herokuapp.com/), [Test Pages](https://testpages.eviltester.com/), [jQuery UI demos](https://jqueryui.com/resources/demos/) | none (live only) |
 
 The local copies keep the element ids and behaviour of the real pages, so one page object works
 against both, and the default build never depends on someone else's website being up. A tiny web
 server built into the JDK serves them on `http://localhost` (a free port) the first time a test
 asks for a page, so downloads, frames and windows behave as they do on a real site.
+
+Modules 13 to 22 (Dec 2026) have no local copy: their pages always open the live site, and their
+tests are also in the TestNG group `live-only`, which `./mvnw verify` leaves out so the offline build
+stays offline. `./mvnw verify -Plive` and the "Live demo sites" workflow run them. Run one with
+`./mvnw verify -Plive -Dtest=SliderTest`. [docs/controls.md](docs/controls.md) lists every control and
+the module and site that covers it.
 
 ## Learning modules
 
@@ -139,6 +147,16 @@ object in `src/main/java/io/github/logeshlodi/letcode/pages/practice`. Run one m
 | 10 | `lesson10_drag_and_drop` | Actions.dragAndDropBy, and HTML5 drag and drop through JavaScript |
 | 11 | `lesson11_files` | Upload with sendKeys(path), download to a known folder |
 | 12 | `lesson12_shadow_dom` | getShadowRoot for open roots; what closed roots mean |
+| 13 | `lesson13_find_elements` | findElements, a list of links, an image that must have loaded |
+| 14 | `lesson14_sortable_and_selectable` | HTML5 drag between two lists; Ctrl + click to select several |
+| 15 | `lesson15_slider` | A range slider moved with the keyboard |
+| 16 | `lesson16_advanced_table` | A paginated table: every page, page size, sorting, search |
+| 17 | `lesson17_date_pickers` | A native date field (typed, or set with JavaScript) and a calendar widget |
+| 18 | `lesson18_forms` | A whole form from Excel (form-data.xlsx), checked by the browser's own validation |
+| 19 | `lesson19_mouse_and_keyboard` | Hover, right-click, double-click, special keys, scrolling and infinite scroll |
+| 20 | `lesson20_custom_widgets` | A custom dropdown, an autocomplete and a tooltip (no Select class) |
+| 21 | `lesson21_dynamic_content` | Waits for added, removed and enabled elements, and a pop-up modal |
+| 22 | `lesson22_browser_features` | Basic auth, cookies, local storage, screenshots, broken links and images, location, notifications |
 
 ## Running at scale
 

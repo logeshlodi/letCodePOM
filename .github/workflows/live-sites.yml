@@ -1,7 +1,8 @@
 name: Live demo sites
 
 # Runs the "live" TestNG group against the real websites: letcode.in, the-internet.herokuapp.com,
-# demoqa.com, www.saucedemo.com and www.selenium.dev. Public demo sites go down and change without
+# demoqa.com, www.saucedemo.com and www.selenium.dev, and (Dec 2026, modules 13 to 22, which have
+# no local copy) testpages.eviltester.com and jqueryui.com's demos. Public demo sites go down and change without
 # notice, so this workflow is informational: it never blocks a pull request, it tells you when a site or a locator changed.
 
 on:
@@ -29,7 +30,7 @@ jobs:
   live:
     name: Live sites (Java 25, ubuntu-latest)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     continue-on-error: true
 
     steps:
@@ -45,6 +46,41 @@ jobs:
 
       - name: Run the tests against the live sites
         run: ./mvnw --batch-mode --no-transfer-progress verify -Plive
+
+      - name: Count the live results (fail on a skip or an empty run)
+        if: always()
+        shell: python
+        run: |
+          import glob, os, sys
+          import xml.etree.ElementTree as ET
+          import re
+          rows, totals, cases = [], {"passed": 0, "failed": 0, "skipped": 0, "retried": 0}, []
+          for path in sorted(glob.glob("target/surefire-reports/TEST-*.xml")):
+              for case in ET.parse(path).getroot().iter("testcase"):
+                  result = ("failed" if case.find("failure") is not None or case.find("error") is not None
+                            else "skipped" if case.find("skipped") is not None else "passed")
+                  cases.append((f"{case.get('classname')}.{case.get('name')}", result))
+          # TestNG reports a retried attempt as "skipped" and runs the test again as name[n+1]. Such a
+          # skip is a retry, not "not tested": it is listed as retried, and the later attempt counts.
+          def split(name):
+              m = re.match(r"^(.*)\[(\d+)\]$", name)
+              return (m.group(1), int(m.group(2))) if m else (name, -1)
+          for name, result in cases:
+              base, index = split(name)
+              if result == "skipped" and any(split(other)[0] == base and split(other)[1] > index for other, _ in cases):
+                  result = "retried"
+              totals[result] += 1
+              rows.append(f"| {name} | {result} |")
+          lines = [f"### Live run: {totals['passed'] + totals['failed'] + totals['skipped']} tests, {totals['passed']} passed, "
+                   f"{totals['failed']} failed, {totals['skipped']} skipped ({totals['retried']} retried attempts)",
+                   "", "| Test | Result |", "|---|---|", *rows]
+          print("\n".join(lines))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("\n".join(lines) + "\n")
+          if not rows:
+              print("::error::no live test ran"); sys.exit(1)
+          if totals["skipped"]:
+              print(f"::error::{totals['skipped']} live test(s) skipped: not tested today"); sys.exit(1)
 
       - name: Publish test reports
         if: always()

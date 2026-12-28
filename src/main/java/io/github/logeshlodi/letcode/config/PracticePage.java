@@ -37,7 +37,36 @@ public enum PracticePage {
     DRAGGABLE("draggable.html", Live.letcode("draggable")),
     DROPPABLE("droppable.html", Live.letcode("droppable")),
     FILES("file.html", Live.letcode("file")),
-    SHADOW_DOM("shadow.html", Live.letcode("shadow"));
+    SHADOW_DOM("shadow.html", Live.letcode("shadow")),
+
+    // Dec 2026: the rest of the letcode.in workspace, and pages from other well-known practice
+    // sites for the controls letcode.in has no page for (see docs/controls.md). These have no
+    // local copy (null): they always open the live site, and their tests are in the "live-only"
+    // group, which the offline build leaves out.
+    FIND_ELEMENTS(null, Live.letcode("elements")),
+    SORTABLE(null, Live.letcode("sortable")),
+    SELECTABLE(null, Live.letcode("selectable")),
+    SLIDER(null, Live.letcode("slider")),
+    ADVANCED_TABLE(null, Live.letcode("advancedtable")),
+    CALENDAR(null, Live.letcode("calendar")),
+    FORMS(null, Live.letcode("forms")),
+    HOVERS(null, Live.site("live.theInternet.url", "hovers")),
+    CONTEXT_MENU(null, Live.site("live.theInternet.url", "context_menu")),
+    KEY_PRESSES(null, Live.site("live.theInternet.url", "key_presses")),
+    INFINITE_SCROLL(null, Live.site("live.theInternet.url", "infinite_scroll")),
+    DYNAMIC_LOADING(null, Live.site("live.theInternet.url", "dynamic_loading/2")),
+    DYNAMIC_CONTROLS(null, Live.site("live.theInternet.url", "dynamic_controls")),
+    ENTRY_AD(null, Live.site("live.theInternet.url", "entry_ad")),
+    BASIC_AUTH(null, Live.site("live.theInternet.url", "basic_auth")),
+    STATUS_CODES(null, Live.site("live.theInternet.url", "status_codes")),
+    BROKEN_IMAGES(null, Live.site("live.theInternet.url", "broken_images")),
+    GEOLOCATION(null, Live.site("live.theInternet.url", "geolocation")),
+    THE_INTERNET_HOME(null, Live.site("live.theInternet.url", "")),
+    MOUSE_EVENTS(null, Live.site("live.testPages.url", "pages/interaction/javascript-events/")),
+    CUSTOM_DROPDOWN(null, Live.site("live.jqueryUiDemos.url", "selectmenu/default.html")),
+    AUTOCOMPLETE(null, Live.site("live.jqueryUiDemos.url", "autocomplete/default.html")),
+    DATE_PICKER(null, Live.site("live.jqueryUiDemos.url", "datepicker/default.html")),
+    TOOLTIP(null, Live.site("live.jqueryUiDemos.url", "tooltip/default.html"));
 
     private final String localFile;
     private final Live live;
@@ -52,18 +81,35 @@ public enum PracticePage {
         return url(Config.isLive());
     }
 
-    /** The address for the given environment. A page with no live site always opens locally. */
+    /**
+     * The address for the given environment. A page with no live site always opens locally, and a
+     * page with no local copy always opens its live site.
+     */
     public String url(boolean useLive) {
+        if (!hasLocalCopy()) {
+            return live.url();
+        }
         return useLive && live != Live.NONE ? live.url() : localUrl();
+    }
+
+    /** False for the pages that exist only on a live site (Dec 2026 controls pages). */
+    public boolean hasLocalCopy() {
+        return localFile != null;
     }
 
     /** The address of the local copy, on the built-in practice server. */
     public String localUrl() {
+        if (!hasLocalCopy()) {
+            throw new IllegalStateException(name() + " has no local copy; it opens " + live.url());
+        }
         return LocalPracticeServer.baseUrl() + localFile;
     }
 
-    /** Where the live copy of a page is: a full address in the settings, or a path on letcode.in. */
-    private record Live(String configKey, String letcodePath) {
+    /**
+     * Where the live copy of a page is: a full address in the settings, a path on letcode.in, or a
+     * path on another site whose base address is in the settings.
+     */
+    private record Live(String configKey, String path) {
 
         static final Live NONE = new Live(null, null);
 
@@ -72,11 +118,16 @@ public enum PracticePage {
         }
 
         static Live letcode(String path) {
-            return new Live(null, path);
+            return new Live("live.letcode.url", path);
+        }
+
+        static Live site(String baseKey, String path) {
+            return new Live(baseKey, path);
         }
 
         String url() {
-            return configKey != null ? Config.get(configKey) : Config.get("live.letcode.url") + "/" + letcodePath;
+            String base = Config.get(configKey);
+            return path == null ? base : base.replaceAll("/+$", "") + "/" + path;
         }
     }
 }

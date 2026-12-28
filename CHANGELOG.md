@@ -4,6 +4,17 @@ All notable changes to this learning project. Dates are in YYYY-MM-DD.
 
 ## Unreleased
 
+### Added
+- Learning modules 13 to 22, one page object and test class each, so every common control has an
+  example: the rest of the letcode.in workspace (elements, sortable, selectable, slider, advanced
+  table, calendar, forms with `form-data.xlsx`), and from the-internet, Test Pages and jQuery UI's
+  demos the controls letcode.in has no page for (hover, right- and double-click, keys, scrolling,
+  custom dropdown, autocomplete, date picker widget, tooltip, dynamic content, pop-up modal, basic
+  auth, cookies, local storage, screenshots, broken links and images, geolocation, notifications).
+  They have no local copy: `PracticePage` opens their live site, and the new `live-only` group keeps
+  them out of the offline build. `support/BrowserFeatures` wraps the Chrome DevTools calls.
+  [docs/controls.md](docs/controls.md) lists every control with its module and site.
+
 ### Restored from the old version
 - `assessment/LoginWrapperStyleTest.loginWithEnterKey`: the old `GoogleTest` typed text and pressed
   ENTER in one wrapper call (`type(element, text, Keys.ENTER)`) and the old `Login` found fields by

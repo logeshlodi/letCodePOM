@@ -42,6 +42,9 @@
 
         <!-- TestNG groups for the Maven build. Empty means every group. -Plive sets it to "live". -->
         <test.groups></test.groups>
+        <!-- Groups the build leaves out. "live-only": tests of pages with no local copy (Dec 2026
+             controls lessons); the offline build skips them, -Plive runs them. -->
+        <test.excludedGroups>live-only</test.excludedGroups>
         <!-- Parallel runs: -Dparallel=methods|classes|none and -Dthreads=N on the command line. -->
         <parallel>classes</parallel>
         <threads>3</threads>
@@ -213,6 +216,7 @@
                         <include>**/*Test.java</include>
                     </includes>
                     <groups>${test.groups}</groups>
+                    <excludedGroups>${test.excludedGroups}</excludedGroups>
                     <properties>
                         <configurationParameters>
                             testng.parallel = ${parallel}
@@ -258,6 +262,7 @@
             <id>live</id>
             <properties>
                 <test.groups>live</test.groups>
+                <test.excludedGroups></test.excludedGroups>
                 <!-- One browser at a time: kinder to shared public demo sites. -->
                 <parallel>none</parallel>
                 <suite>live</suite>
