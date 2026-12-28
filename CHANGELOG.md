@@ -4,6 +4,13 @@ All notable changes to this learning project. Dates are in YYYY-MM-DD.
 
 ## Unreleased
 
+### Restored from the old version
+- `assessment/LoginWrapperStyleTest.loginWithEnterKey`: the old `GoogleTest` typed text and pressed
+  ENTER in one wrapper call (`type(element, text, Keys.ENTER)`) and the old `Login` found fields by
+  `name`. Both ideas run again, on the login page (Google blocks automated browsers).
+- `assessment/ReadPropertiesTest.plainPropertiesFile`: the old `ReadProperties` example that reads one
+  key with plain `java.util.Properties`, next to the newer ResourceBundle version.
+
 ### Changed
 - Renamed packages, classes, variables, suites, test data and docs to the naming convention shared by
   all the learning repos: base package `io.github.logeshlodi.letcode` (was `org.letcode` plus loose

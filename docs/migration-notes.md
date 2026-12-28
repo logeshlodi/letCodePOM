@@ -109,3 +109,21 @@ URLs, locators and assertions did not change, and CI runs the same set of tests.
 | `MIGRATION.md`, `docs/LEARNING-ROADMAP.md`, `docs/INTERVIEW-PREP.md`, `docs/ENTERPRISE-PERSPECTIVE.md`, `docs/EXECUTION-AND-SETUP.md`, `docs/MODERNIZATION-REPORT.md` | `docs/migration-notes.md`, `docs/learning-roadmap.md`, `docs/interview-prep.md`, `docs/enterprise-notes.md`, `docs/setup-and-troubleshooting.md`, `docs/modernization-report.md` | Docs are lowercase kebab-case with the same names in every repo |
 | Parameters such as `ele`, `i`, `type`, `value`, `x`, `y`, `c`, `desc` | `webElement`, `windowIndex`, `locatorType`, `locatorValue`, `xOffset`, `yOffset`, `column`, `testName` | Variable names say what they hold |
 | groupId `org.letcode`, artifactId `letcode-pom` | groupId `io.github.logeshlodi`, artifactId `project-pom-letcode` | The artifactId is the repo's planned new name |
+
+# Restored from the old version (December 2026)
+
+A file-by-file check of the last pre-modernization commit (28114b1) and the `laptop-files` branch
+against `main` found two small examples that the rewrite had dropped. They are back, in the current
+layout, and run in CI with the other tests.
+
+| Old example | Now | What it teaches |
+| --- | --- | --- |
+| `assessment/GoogleTest.java` (type a search, press ENTER) and `assessment/Login.java` (fields found by `name`) | `assessment/LoginWrapperStyleTest.loginWithEnterKey` | `type(element, text, Keys.ENTER)` and `Locators.name`; submitting a form from the keyboard |
+| `assessment/ReadProperties.java` (plain `Properties.load` + `getProperty`) | `assessment/ReadPropertiesTest.plainPropertiesFile` | The simplest way to read a properties file, before ResourceBundle |
+
+Deliberately not restored: the committed demo logins (`locators.properties`, `data/TC002.xlsx`,
+the typed email and password in `Login.java`), the Adblock Plus extension file, generated reports
+(`test-output/`, `TestReport.html`), Eclipse files, and the phptravels.net and google.com targets,
+which now block automated browsers. Every other old test, suite, data file and helper is on `main`
+under the names in the tables above.
+
