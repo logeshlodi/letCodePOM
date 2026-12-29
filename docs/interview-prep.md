@@ -9,6 +9,67 @@ mistakes, a best practice, a trade-off, and a link to the official documentation
 
 ---
 
+## How to explain this repo in an interview
+
+**Two-minute answer**
+
+"This is my Selenium practice project. I started it in 2021 on the LetCode with Koushik course and
+modernized it in December 2026. It is a learning repo, built the way a company framework is built.
+The stack is Java 25, Selenium 4.55.0, TestNG 7.13.0, Apache POI 6.0.1 for Excel data, ExtentReports
+and Allure 3.2.0 for reports, and the Maven wrapper, so nobody needs Maven installed. Under
+`src/main/java` sit the config, a driver factory, page objects, the course's wrapper-method
+framework, reporting and retry. Under `src/test/java` sit the learning modules, one per control
+type, plus login, data-driven and registration tests. `./mvnw verify` runs every test against local
+copies of the practice pages, so it needs no internet. `-Plive` runs the same tests on the real demo
+sites. On GitHub Actions the build runs on Ubuntu and Windows, a second workflow runs the browser
+tests on a Selenium Grid in Docker in Chrome and Firefox, and a third checks the live sites. It
+shows that I can take an old project that no longer ran and make it reliable, documented and easy
+for the next person to pick up."
+
+**Design choices and why**
+
+- **Offline practice pages** (`config.LocalPracticeServer`, `src/test/resources/practice-site/`): the
+  JDK's built-in web server serves the pages over localhost, so a demo site going down never breaks
+  the build. The trade-off: a copy can drift from the real page, and the live workflow catches that.
+- **One browser per thread** (`driver.DriverManager`): a `ThreadLocal<WebDriver>` keeps parallel runs
+  safe while the code stays as simple as a static field.
+- **Settings from one place** (`config.Config`): a system property wins, then an environment
+  variable, then the defaults file. CI can change the browser or Grid URL without code changes.
+- **Two styles side by side**: the course's wrappers in `base/` and plain page objects in `pages/`.
+  I kept the course flow so the lessons still read in order, and added the style most teams use.
+- **Retry off by default** (`retry.RetryAnalyzer`, `retry.RetryTransformer`): one retry only on live
+  runs, and logged, so a flaky test is still visible instead of hidden.
+
+**One problem I solved**
+
+- **Situation:** the 2021 project no longer ran. `mvn test` failed before any test, because Surefire
+  pointed at a `TestNG.xml` that did not exist, and the main demo site now blocks automated browsers.
+- **Task:** make every example run again, in CI, without depending on sites I do not control.
+- **Action:** I moved tests to `src/test/java`, fixed the suite set-up, added local copies of the pages
+  served over localhost, and kept the real sites in a separate `live` profile and workflow.
+- **Result:** the modernization report records the offline build passing on Ubuntu and Windows and the
+  live run passing with no retries (2026-12-23).
+
+**Follow-up questions to expect**
+
+- *Why not open the local pages with `file:///`?* Browsers lock file pages down; downloads and some
+  frame and window behaviour differ. Serving them over http behaves like a real site (`LocalPracticeServer`).
+- *How do you run on a Grid?* Start `docker/docker-compose-grid.yml` and set `grid.url`; the `grid.yml`
+  workflow does this in CI.
+- *How do you stop retries hiding flaky tests?* They are off by default, limited to one, and logged (`RetryAnalyzer`).
+- *Where does test data come from?* Excel files in `src/test/resources/testdata/`, read by
+  `utils.ExcelDataReader` through the `data` provider in `base.LetCodeBase` (`LoginDataDrivenTest`).
+- *What happens when a test fails?* `report.ExtentTestListener` attaches a screenshot and the page
+  HTML to the Extent and Allure reports.
+
+**If they ask what you would improve**
+
+- Add Checkstyle and SpotBugs to `verify`.
+- Create test data through an API before the UI tests.
+- Add axe-core accessibility checks to a few pages.
+
+---
+
 ## 1. Locators and element basics (`assessment.EditFieldTest`)
 
 **Beginner**

@@ -17,6 +17,7 @@ modernized in 2026.
 | --- | --- |
 | [Learning roadmap](docs/learning-roadmap.md) | The 17 modules in order, each with an exercise and a "done when" check |
 | [Interview preparation](docs/interview-prep.md) | Questions per module at three levels, scenarios, mistakes and trade-offs |
+| [How to explain this repo in an interview](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview) | A two-minute answer, design choices, one problem solved and follow-up questions |
 | [Enterprise perspective](docs/enterprise-notes.md) | How each topic shows up in a company framework |
 | [Execution and set-up](docs/setup-and-troubleshooting.md) | Every command, how a run flows, IntelliJ and Eclipse, troubleshooting |
 | [Modernization report](docs/modernization-report.md) | Scores, validation results, file-by-file review, dependency and risk reports |
