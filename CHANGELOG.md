@@ -4,6 +4,12 @@ All notable changes to this learning project. Dates are in YYYY-MM-DD.
 
 ## Unreleased
 
+### Interview notes (December 29, 2026)
+
+- Added "How to explain this repo in an interview" to `docs/interview-prep.md`: a two-minute
+  answer, design choices with their trade-offs, one problem solved (STAR), follow-up questions and
+  what to improve next. Linked from the README.
+
 ### Added
 - Learning modules 13 to 22, one page object and test class each, so every common control has an
   example: the rest of the letcode.in workspace (elements, sortable, selectable, slider, advanced
